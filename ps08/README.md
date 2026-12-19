@@ -1,6 +1,6 @@
 # Airport Wildlife Risk (PS08)
 
-Local, end-to-end FAA wildlife strike intelligence system: cleaning pipeline, interactive Streamlit dashboard with airport map & filters, and a leakage-free **XGBoost** damage-risk model trained on 2019–2025 FAA strike records.
+End-to-end FAA wildlife strike intelligence system following [PS08_Model.md](../PS08_Model.md): cleaning pipeline, leakage audit, chronological train/val/test evaluation, **XGBoost** damage-risk model, explainability, Power BI-ready priority exports, CLI predictor, model card, and interactive Streamlit dashboard.
 
 ## Setup
 
@@ -17,32 +17,23 @@ python -m pip install -r requirements.txt
 ```powershell
 python src/prepare_data.py --strikes data/raw/strikes.csv --min-year 2019 --max-year 2025
 python src/train_model.py
+python src/predict_risk.py --airport KDEN --month 9 --phase "EN ROUTE" --species-group MAMMALS --height-band "501-2000 ft" --num-struck-band "2-10"
 streamlit run app.py
 ```
 
-## How the local ML pipeline works
+## Key files & outputs
 
-- **Primary model (`src/train_model.py`):** **XGBoost (`XGBClassifier`)** with `tree_method="hist"`, `eval_metric="aucpr"`, `scale_pos_weight` for imbalanced damaging strikes (~6.7%), and early stopping on the 80/20 time-based holdout split.
-- **Benchmarks compared:** Logistic Regression, Random Forest, and Hist Gradient Boosting.
-- **Saved artifacts (`models/`):**
-  - `risk_model.joblib` — self-contained sklearn pipeline (preprocessing + XGBoost) loaded by `app.py`
-  - `xgb_model.json` — portable native XGBoost booster JSON (e.g. for sharing or Hugging Face Hub upload later)
-  - `model_metrics.json` — PR-AUC, ROC-AUC, Brier score, F1, precision, recall, confusion matrix, feature schema, date ranges, `scale_pos_weight`, `xgb_best_iteration`, and library versions
-- **Safety:** Excludes all post-strike leakage fields and full-dataset airport counts from ML features, and runs an automatic load + `predict_proba` smoke test after saving.
-- **Dashboard sync:** `app.py` reads CSVs and model artifacts keyed by file `mtime`, so re-running `prepare_data.py` + `train_model.py` refreshes the app automatically.
-
-## Key files
-
-- `app.py` — Streamlit dashboard (global sidebar filters + Reset Filters, Plotly airport map, adaptive weekly/monthly trend, Airport Risk Summary table, severity/pattern charts, Risk Predictor tab, searchable dataset explorer + CSV download)
-- `src/prepare_data.py` — reproducible cleaning & feature engineering pipeline (`LATITUDE`/`LONGITUDE` support, FAA `TIME_OF_DAY` preservation, `NUM_STRUCK` range parsing, fixed `species_group`, `ing_eng*` leakage flag)
-- `src/train_model.py` — local leakage-free XGBoost trainer with benchmark comparisons and contract smoke test
-- `data/clean/` — `strikes_clean.csv`, `model_features.csv`, `flagged_rows.csv`
-- `models/` — `risk_model.joblib`, `xgb_model.json`, `model_metrics.json`
-- `reports/` — data dictionary, data quality report, limitations, cleaning log, column mapping
-- `01_eda.ipynb` — Round 1 exploratory data analysis notebook
+- `src/prepare_data.py` — Round 1 cleaning & feature engineering (`data/clean/strikes_clean.csv`, `data/clean/model_features.csv`)
+- `src/modeling.py` — shared `make_preprocessor(X, scale)`, feature allowlist, risk-category helper, bootstrap CI
+- `src/train_model.py` — full PS08_Model pipeline (chronological 64/16/20 split, validation tuning, baselines + LR + RF + XGBoost, calibration check, permutation importance, plots, Power BI CSVs, model card)
+- `src/predict_risk.py` — CLI and Python `predict_risk(...)` function returning category, score, top contributing factors, historical record counts, and caveat
+- `app.py` — interactive Streamlit dashboard (global filters, map, severity/pattern charts, Risk Predictor tab, dataset explorer)
+- `models/` — `best_model.joblib`, `risk_model.joblib`, `xgb_model.json`, `model_metrics.json`
+- `reports/` — `leakage_audit.md`, `model_results.csv`, `model_card.md`, `feature_importance.csv`/`.png`, `confusion_matrix.png`, `pr_curve.png`, `calibration.png`, `subgroup_performance.csv`, `risk_category_summary.csv`, `risk_by_airport_month.csv` (Power BI), `monitoring_priorities.csv` (Power BI)
 
 ## Main limitations
 
 - FAA reporting is voluntary and lacks flight-movement denominators; counts reflect reported incidents, not true per-flight strike rates.
-- Many records have missing species, height, speed, weather, or damage labels.
-- Predictions describe patterns in historical reported data, not guarantees.
+- High missingness in speed, height, weather, and damage level reduces precision.
+- Annual reported damaging rate declined from 7.7% (2019) to 5.6% (2025), showing temporal drift.
+- Decision-support tool only — estimates from reported strikes support, not replace, expert judgement.

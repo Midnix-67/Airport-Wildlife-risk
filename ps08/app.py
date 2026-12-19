@@ -531,6 +531,7 @@ def render_predictor() -> None:
 
     if submitted:
         row = {
+            "year": 2025,
             "month": month,
             "quarter": quarter,
             "is_weekend": is_weekend,
@@ -550,14 +551,15 @@ def render_predictor() -> None:
         input_cols = meta["numeric_features"] + meta["categorical_features"]
         input_df = pd.DataFrame([{k: row.get(k, "UNKNOWN") for k in input_cols}])
         prob = float(pipeline.predict_proba(input_df)[0, 1])
-        band = "High" if prob >= 0.6 else ("Moderate" if prob >= 0.35 else "Low")
-        st.success(f"Estimated damaging-strike probability: **{prob * 100:.1f}%** — Risk band: **{band}**")
-        st.caption("Estimates reflect historical reported patterns, not guaranteed outcomes.")
+        cuts = meta.get("category_cutoffs", {"high": 0.6, "medium": 0.35})
+        band = "High" if prob >= cuts["high"] else ("Medium" if prob >= cuts["medium"] else "Low")
+        st.success(f"Estimated damaging-strike risk score: **{prob * 100:.1f}%** — Risk category: **{band}**")
+        st.caption("Estimated from reported strikes; supports, not replaces, expert judgement.")
 
     st.divider()
     left, right = st.columns(2)
     with left:
-        st.subheader("Cross-Validation Model Comparison")
+        st.subheader("Test-Set Model Comparison")
         comp_rows = [
             {"Model": name, **{k: v for k, v in metrics.items() if k != "confusion_matrix"}}
             for name, metrics in meta["model_comparison"].items()

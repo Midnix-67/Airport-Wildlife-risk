@@ -1,0 +1,17 @@
+feature,importance_mean,importance_std
+phase_of_flight,0.05188,0.00552
+height_band,0.04521,0.00314
+airport_id,0.04343,0.00673
+time_of_day,0.02726,0.00581
+species_group,0.02496,0.00321
+num_struck_band,0.02416,0.00249
+state,0.02364,0.00662
+speed_band,0.02016,0.00422
+sky,0.0182,0.00278
+month,0.00757,0.00415
+season,0.00395,0.00225
+day_of_week,0.00305,0.00182
+is_weekend,0.0005,0.00031
+year,0.0,0.0
+quarter,-0.00027,0.00028
+precipitation,-0.00073,0.00054

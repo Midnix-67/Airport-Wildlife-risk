@@ -1,0 +1,7 @@
+model,roc_auc,pr_auc,random_pr_auc,brier_score,threshold,precision,recall,f1,accuracy,positive_rate,pr_auc_ci95_low,pr_auc_ci95_high,recall_ci95_low,recall_ci95_high
+XGBoost,0.746,0.211,0.053,0.136,0.6282,0.25,0.316,0.279,0.913,0.0531,0.184,0.242,0.284,0.348
+Random Forest,0.738,0.185,0.053,0.179,0.5552,0.22,0.339,0.267,0.901,0.0531,,,,
+XGBoost (sigmoid-calibrated),0.709,0.153,0.053,0.049,0.0723,0.147,0.38,0.212,0.85,0.0531,0.134,0.175,0.347,0.413
+Logistic Regression,0.703,0.152,0.053,0.173,0.6547,0.197,0.276,0.23,0.902,0.0531,,,,
+Baseline (Top phase rule),0.527,0.062,0.053,0.069,0.5,0.169,0.075,0.104,0.931,0.0531,,,,
+Baseline (Dummy prior),0.5,0.053,0.053,0.051,0.5,0.0,0.0,0.0,0.947,0.0531,,,,

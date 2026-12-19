@@ -1,0 +1,19 @@
+group_col,group_val,count,positives,actual_rate,precision,recall,low_sample
+phase_of_flight,APPROACH,5349,310,0.058,0.261,0.332,False
+phase_of_flight,UNKNOWN,4114,118,0.0287,0.0,0.0,False
+phase_of_flight,LANDING ROLL,2077,69,0.0332,0.5,0.319,False
+phase_of_flight,TAKE-OFF RUN,1354,82,0.0606,0.139,0.122,False
+phase_of_flight,CLIMB,1239,128,0.1033,0.232,0.5,False
+phase_of_flight,EN ROUTE,360,61,0.1694,0.257,0.803,False
+phase_of_flight,DEPARTURE,255,11,0.0431,0.1,0.091,False
+phase_of_flight,DESCENT,237,18,0.0759,0.15,0.167,False
+phase_of_flight,ARRIVAL,117,5,0.0427,0.0,0.0,False
+phase_of_flight,LOCAL,68,6,0.0882,0.273,0.5,False
+phase_of_flight,TAXI,34,0,0.0,0.0,0.0,True
+phase_of_flight,PARKED,1,0,0.0,0.0,0.0,True
+season,Autumn,6114,327,0.0535,0.251,0.324,False
+season,Summer,4780,203,0.0425,0.241,0.222,False
+season,Spring,3814,231,0.0606,0.253,0.325,False
+season,Winter,497,47,0.0946,0.252,0.617,False
+species_group,Birds,14619,771,0.0527,0.234,0.291,False
+species_group,Mammals,586,37,0.0631,0.5,0.838,False

@@ -1,18 +1,60 @@
 {
-  "trained_at_utc": "2026-12-19T19:55:53+00:00",
+  "trained_at_utc": "2026-12-19T20:15:38+00:00",
   "selected_model": "XGBoost",
-  "split_strategy": "time_holdout_80_20",
+  "val_winner": "XGBoost",
+  "split_strategy": "chronological_64_16_20",
   "cv_folds": 0,
-  "alert_threshold": 0.5,
+  "alert_threshold": 0.6282,
+  "category_cutoffs": {
+    "high": 0.6282,
+    "medium": 0.3141
+  },
   "scale_pos_weight": 13.9681,
-  "xgb_best_iteration": 230,
+  "xgb_best_iteration": 472,
+  "xgb_params": {
+    "max_depth": 4,
+    "learning_rate": 0.05
+  },
+  "tuning_log": [
+    {
+      "max_depth": 4,
+      "learning_rate": 0.03,
+      "best_iter": 180,
+      "val_pr_auc": 0.2054
+    },
+    {
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "best_iter": 472,
+      "val_pr_auc": 0.2136
+    },
+    {
+      "max_depth": 6,
+      "learning_rate": 0.03,
+      "best_iter": 323,
+      "val_pr_auc": 0.2123
+    },
+    {
+      "max_depth": 6,
+      "learning_rate": 0.05,
+      "best_iter": 107,
+      "val_pr_auc": 0.213
+    }
+  ],
+  "calibration_note": "Sigmoid calibration tested (raw Brier=0.136, cal Brier=0.049). Scores are best interpreted as relative risk scores calibrated against reported strikes.",
+  "use_calibrated_note": true,
   "total_labeled_rows": 76023,
   "class_balance": {
     "non_damaging": 70944,
     "damaging": 5079
   },
+  "base_rate": 0.0668,
   "train_date_range": {
     "start": "2019-01-01",
+    "end": "2024-05-01"
+  },
+  "val_date_range": {
+    "start": "2024-05-01",
     "end": "2025-03-09"
   },
   "test_date_range": {
@@ -20,6 +62,7 @@
     "end": "2025-12-31"
   },
   "numeric_features": [
+    "year",
     "month",
     "quarter",
     "is_weekend"
@@ -39,6 +82,7 @@
     "num_struck_band"
   ],
   "feature_columns": [
+    "year",
     "month",
     "quarter",
     "is_weekend",
@@ -65,130 +109,174 @@
   },
   "model_comparison": {
     "XGBoost": {
-      "accuracy": 0.818,
-      "precision": 0.149,
-      "recall": 0.517,
-      "f1": 0.232,
-      "roc_auc": 0.73,
-      "pr_auc": 0.194,
-      "brier_score": 0.164,
+      "accuracy": 0.913,
+      "precision": 0.25,
+      "recall": 0.316,
+      "f1": 0.279,
+      "roc_auc": 0.746,
+      "pr_auc": 0.211,
+      "brier_score": 0.136,
+      "threshold": 0.6282,
       "confusion_matrix": [
         [
-          12016,
-          2381
+          13631,
+          766
         ],
         [
-          390,
-          418
-        ]
-      ]
-    },
-    "Logistic Regression": {
-      "accuracy": 0.737,
-      "precision": 0.108,
-      "recall": 0.543,
-      "f1": 0.18,
-      "roc_auc": 0.696,
-      "pr_auc": 0.145,
-      "brier_score": 0.196,
-      "confusion_matrix": [
-        [
-          10774,
-          3623
-        ],
-        [
-          369,
-          439
+          553,
+          255
         ]
       ]
     },
     "Random Forest": {
-      "accuracy": 0.799,
-      "precision": 0.135,
-      "recall": 0.512,
-      "f1": 0.213,
-      "roc_auc": 0.733,
-      "pr_auc": 0.178,
-      "brier_score": 0.191,
+      "accuracy": 0.901,
+      "precision": 0.22,
+      "recall": 0.339,
+      "f1": 0.267,
+      "roc_auc": 0.738,
+      "pr_auc": 0.185,
+      "brier_score": 0.179,
+      "threshold": 0.5552,
       "confusion_matrix": [
         [
-          11734,
-          2663
+          13427,
+          970
         ],
         [
-          394,
-          414
+          534,
+          274
         ]
       ]
     },
-    "Hist Gradient Boosting": {
-      "accuracy": 0.819,
-      "precision": 0.148,
-      "recall": 0.509,
-      "f1": 0.23,
-      "roc_auc": 0.724,
-      "pr_auc": 0.188,
-      "brier_score": 0.167,
+    "XGBoost (sigmoid-calibrated)": {
+      "accuracy": 0.85,
+      "precision": 0.147,
+      "recall": 0.38,
+      "f1": 0.212,
+      "roc_auc": 0.709,
+      "pr_auc": 0.153,
+      "brier_score": 0.049,
+      "threshold": 0.0723,
       "confusion_matrix": [
         [
-          12040,
-          2357
+          0,
+          0
         ],
         [
-          397,
-          411
+          0,
+          0
+        ]
+      ]
+    },
+    "Logistic Regression": {
+      "accuracy": 0.902,
+      "precision": 0.197,
+      "recall": 0.276,
+      "f1": 0.23,
+      "roc_auc": 0.703,
+      "pr_auc": 0.152,
+      "brier_score": 0.173,
+      "threshold": 0.6547,
+      "confusion_matrix": [
+        [
+          13488,
+          909
+        ],
+        [
+          585,
+          223
+        ]
+      ]
+    },
+    "Baseline (Top phase rule)": {
+      "accuracy": 0.931,
+      "precision": 0.169,
+      "recall": 0.075,
+      "f1": 0.104,
+      "roc_auc": 0.527,
+      "pr_auc": 0.062,
+      "brier_score": 0.069,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "Baseline (Dummy prior)": {
+      "accuracy": 0.947,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.053,
+      "brier_score": 0.051,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          14397,
+          0
+        ],
+        [
+          808,
+          0
         ]
       ]
     }
   },
   "top_features": [
     {
-      "feature": "phase_of_flight_EN ROUTE",
-      "importance": 0.0473
+      "feature": "phase_of_flight",
+      "importance": 0.0519
     },
     {
-      "feature": "species_group_MAMMALS",
-      "importance": 0.0249
+      "feature": "height_band",
+      "importance": 0.0452
     },
     {
-      "feature": "airport_id_infrequent_sklearn",
-      "importance": 0.0227
+      "feature": "airport_id",
+      "importance": 0.0434
     },
     {
-      "feature": "height_band_501-2000 FT",
-      "importance": 0.0191
+      "feature": "time_of_day",
+      "importance": 0.0273
     },
     {
-      "feature": "phase_of_flight_LANDING ROLL",
-      "importance": 0.0181
+      "feature": "species_group",
+      "importance": 0.025
     },
     {
-      "feature": "speed_band_0-100 KT",
-      "importance": 0.018
+      "feature": "num_struck_band",
+      "importance": 0.0242
     },
     {
-      "feature": "speed_band_UNKNOWN",
-      "importance": 0.017
+      "feature": "state",
+      "importance": 0.0236
     },
     {
-      "feature": "state_UT",
-      "importance": 0.0166
+      "feature": "speed_band",
+      "importance": 0.0202
     },
     {
-      "feature": "species_group_BIRDS",
-      "importance": 0.0158
+      "feature": "sky",
+      "importance": 0.0182
     },
     {
-      "feature": "phase_of_flight_CLIMB",
-      "importance": 0.0157
+      "feature": "month",
+      "importance": 0.0076
     },
     {
-      "feature": "num_struck_band_1",
-      "importance": 0.0145
+      "feature": "season",
+      "importance": 0.004
     },
     {
-      "feature": "state_UNKNOWN",
-      "importance": 0.0141
+      "feature": "day_of_week",
+      "importance": 0.0031
     }
   ],
   "is_prototype": false

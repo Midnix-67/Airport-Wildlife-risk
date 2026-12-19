@@ -1,0 +1,4 @@
+risk_category,records,damaging,avg_pred_risk,actual_damaging_rate
+Low,28354,398,0.2237,0.014
+Medium,38003,2199,0.4414,0.0579
+High,9666,2482,0.7494,0.2568
