@@ -1,48 +1,89 @@
 {
-  "trained_at_utc": "2026-12-19T20:15:38+00:00",
+  "trained_at_utc": "2026-12-19T20:45:18+00:00",
   "selected_model": "XGBoost",
   "val_winner": "XGBoost",
   "split_strategy": "chronological_64_16_20",
   "cv_folds": 0,
-  "alert_threshold": 0.6282,
+  "alert_threshold": 0.1214,
   "category_cutoffs": {
-    "high": 0.6282,
-    "medium": 0.3141
+    "high": 0.1214,
+    "medium": 0.0607
   },
-  "scale_pos_weight": 13.9681,
-  "xgb_best_iteration": 472,
+  "scale_pos_weight": 1.0,
+  "xgb_best_iteration": 130,
   "xgb_params": {
-    "max_depth": 4,
-    "learning_rate": 0.05
+    "max_depth": 6,
+    "learning_rate": 0.05,
+    "scale_pos_weight": 1.0
   },
   "tuning_log": [
     {
+      "scale_pos_weight": 1.0,
       "max_depth": 4,
       "learning_rate": 0.03,
-      "best_iter": 180,
-      "val_pr_auc": 0.2054
+      "best_iter": 392,
+      "val_pr_auc": 0.2183,
+      "val_brier": 0.0499
     },
     {
+      "scale_pos_weight": 1.0,
       "max_depth": 4,
       "learning_rate": 0.05,
-      "best_iter": 472,
-      "val_pr_auc": 0.2136
+      "best_iter": 249,
+      "val_pr_auc": 0.2202,
+      "val_brier": 0.0498
     },
     {
+      "scale_pos_weight": 1.0,
       "max_depth": 6,
       "learning_rate": 0.03,
-      "best_iter": 323,
-      "val_pr_auc": 0.2123
+      "best_iter": 130,
+      "val_pr_auc": 0.2227,
+      "val_brier": 0.0499
     },
     {
+      "scale_pos_weight": 1.0,
       "max_depth": 6,
       "learning_rate": 0.05,
-      "best_iter": 107,
-      "val_pr_auc": 0.213
+      "best_iter": 130,
+      "val_pr_auc": 0.2229,
+      "val_brier": 0.0497
+    },
+    {
+      "scale_pos_weight": 12.6286,
+      "max_depth": 4,
+      "learning_rate": 0.03,
+      "best_iter": 454,
+      "val_pr_auc": 0.2094,
+      "val_brier": 0.1596
+    },
+    {
+      "scale_pos_weight": 12.6286,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "best_iter": 291,
+      "val_pr_auc": 0.2105,
+      "val_brier": 0.1601
+    },
+    {
+      "scale_pos_weight": 12.6286,
+      "max_depth": 6,
+      "learning_rate": 0.03,
+      "best_iter": 257,
+      "val_pr_auc": 0.2142,
+      "val_brier": 0.1599
+    },
+    {
+      "scale_pos_weight": 12.6286,
+      "max_depth": 6,
+      "learning_rate": 0.05,
+      "best_iter": 147,
+      "val_pr_auc": 0.2114,
+      "val_brier": 0.1575
     }
   ],
-  "calibration_note": "Sigmoid calibration tested (raw Brier=0.136, cal Brier=0.049). Scores are best interpreted as relative risk scores calibrated against reported strikes.",
-  "use_calibrated_note": true,
+  "calibration_note": "Sigmoid calibration tested (raw Brier=0.046, cal Brier=0.049). Scores are best interpreted as relative risk scores calibrated against reported strikes.",
+  "use_calibrated_note": false,
   "total_labeled_rows": 76023,
   "class_balance": {
     "non_damaging": 70944,
@@ -109,82 +150,62 @@
   },
   "model_comparison": {
     "XGBoost": {
-      "accuracy": 0.913,
+      "accuracy": 0.911,
       "precision": 0.25,
-      "recall": 0.316,
-      "f1": 0.279,
-      "roc_auc": 0.746,
-      "pr_auc": 0.211,
-      "brier_score": 0.136,
-      "threshold": 0.6282,
+      "recall": 0.333,
+      "f1": 0.285,
+      "roc_auc": 0.749,
+      "pr_auc": 0.214,
+      "brier_score": 0.046,
+      "threshold": 0.1214,
       "confusion_matrix": [
         [
-          13631,
-          766
+          13589,
+          808
         ],
         [
-          553,
-          255
+          539,
+          269
         ]
       ]
     },
     "Random Forest": {
-      "accuracy": 0.901,
-      "precision": 0.22,
-      "recall": 0.339,
-      "f1": 0.267,
-      "roc_auc": 0.738,
-      "pr_auc": 0.185,
-      "brier_score": 0.179,
-      "threshold": 0.5552,
+      "accuracy": 0.91,
+      "precision": 0.234,
+      "recall": 0.308,
+      "f1": 0.266,
+      "roc_auc": 0.736,
+      "pr_auc": 0.187,
+      "brier_score": 0.178,
+      "threshold": 0.5662,
       "confusion_matrix": [
         [
-          13427,
-          970
+          13581,
+          816
         ],
         [
-          534,
-          274
-        ]
-      ]
-    },
-    "XGBoost (sigmoid-calibrated)": {
-      "accuracy": 0.85,
-      "precision": 0.147,
-      "recall": 0.38,
-      "f1": 0.212,
-      "roc_auc": 0.709,
-      "pr_auc": 0.153,
-      "brier_score": 0.049,
-      "threshold": 0.0723,
-      "confusion_matrix": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          0
+          559,
+          249
         ]
       ]
     },
     "Logistic Regression": {
-      "accuracy": 0.902,
-      "precision": 0.197,
-      "recall": 0.276,
+      "accuracy": 0.901,
+      "precision": 0.196,
+      "recall": 0.28,
       "f1": 0.23,
       "roc_auc": 0.703,
       "pr_auc": 0.152,
       "brier_score": 0.173,
-      "threshold": 0.6547,
+      "threshold": 0.6526,
       "confusion_matrix": [
         [
-          13488,
-          909
+          13469,
+          928
         ],
         [
-          585,
-          223
+          582,
+          226
         ]
       ]
     },
@@ -231,52 +252,52 @@
   },
   "top_features": [
     {
-      "feature": "phase_of_flight",
-      "importance": 0.0519
+      "feature": "airport_id",
+      "importance": 0.0595
     },
     {
       "feature": "height_band",
-      "importance": 0.0452
+      "importance": 0.0541
     },
     {
-      "feature": "airport_id",
-      "importance": 0.0434
-    },
-    {
-      "feature": "time_of_day",
-      "importance": 0.0273
+      "feature": "phase_of_flight",
+      "importance": 0.0496
     },
     {
       "feature": "species_group",
-      "importance": 0.025
+      "importance": 0.0401
+    },
+    {
+      "feature": "time_of_day",
+      "importance": 0.0324
     },
     {
       "feature": "num_struck_band",
-      "importance": 0.0242
-    },
-    {
-      "feature": "state",
-      "importance": 0.0236
+      "importance": 0.0277
     },
     {
       "feature": "speed_band",
-      "importance": 0.0202
+      "importance": 0.0251
+    },
+    {
+      "feature": "state",
+      "importance": 0.0224
     },
     {
       "feature": "sky",
-      "importance": 0.0182
+      "importance": 0.019
     },
     {
       "feature": "month",
-      "importance": 0.0076
+      "importance": 0.0149
     },
     {
       "feature": "season",
-      "importance": 0.004
+      "importance": 0.0045
     },
     {
-      "feature": "day_of_week",
-      "importance": 0.0031
+      "feature": "precipitation",
+      "importance": 0.0006
     }
   ],
   "is_prototype": false

@@ -15,7 +15,7 @@ RAW_DIR = PROJECT_ROOT / "data" / "raw"
 CLEAN_DIR = PROJECT_ROOT / "data" / "clean"
 REPORT_DIR = PROJECT_ROOT / "reports"
 UNKNOWN_VALUES = {"", "NAN", "NONE", "NULL", "N/A", "NA", "UNKNOWN", "NOT REPORTED", "UNSPECIFIED"}
-DAMAGE_MAP = {"N": "None", "M": "Minor", "M?": "Maybe minor", "S": "Substantial", "D": "Destroyed"}
+DAMAGE_MAP = {"N": "No damage", "M": "Minor", "M?": "Maybe minor", "S": "Substantial", "D": "Destroyed"}
 LEAKAGE_KEYWORDS = (
     "cost", "damage", "effect", "injur", "fatal", "ingested", "ing_eng", "str_", "dam_", "repair",
     "downtime", "aos", "remarks", "comments", "reporter", "remains",
@@ -133,13 +133,36 @@ def species_group(value: object) -> str:
     text = re.sub(r"[^A-Z]+", " ", str(value).upper()).strip()
     if not text:
         return "Unknown"
-    if "UNKNOWN" in text:
-        return "Birds" if "BIRD" in text else "Unknown"
     words = set(text.split())
-    if words & {"BAT", "BATS", "MAMMAL", "MAMMALS", "DEER", "COYOTE", "FOX", "DOG", "CAT", "RABBIT", "RODENT", "MOOSE"}:
-        return "Mammals"
-    if words & {"SNAKE", "TURTLE", "ALLIGATOR", "REPTILE", "LIZARD"}:
+    if "UNKNOWN" in text:
+        if "BIRD" in words:
+            return "Birds"
+        if "MAMMAL" in words or "MAMMALS" in words:
+            return "Mammals"
+        if "REPTILE" in words or "REPTILES" in words:
+            return "Reptiles"
+        return "Unknown"
+    # Guard against bird names containing mammal words (e.g., Cattle Egret, Killdeer).
+    if words & {"EGRET", "KILLDEER", "BIRD", "BIRDS", "GULL", "HAWK", "EAGLE", "OWL", "DUCK", "GOOSE"}:
+        return "Birds"
+    mammals = {
+        "BAT", "BATS", "MAMMAL", "MAMMALS", "DEER", "COYOTE", "FOX", "DOG", "CAT",
+        "RABBIT", "RODENT", "MOOSE", "SKUNK", "OPOSSUM", "RACCOON", "RACOON",
+        "WOODCHUCK", "GROUNDHOG", "MUSKRAT", "SQUIRREL", "ARMADILLO", "BADGER",
+        "BEAVER", "OTTER", "MINK", "WEASEL", "BOBCAT", "PUMA", "COUGAR", "BEAR",
+        "ELK", "CARIBOU", "PRONGHORN", "ANTELOPE", "BISON", "BUFFALO", "PORCUPINE",
+        "GOPHER", "MOUSE", "MICE", "RAT", "RATS", "VOLE", "SHREW", "MOLE",
+        "HORSE", "SHEEP", "GOAT", "PIG", "HOG", "BOAR", "CATTLE",
+    }
+    reptiles = {
+        "SNAKE", "TURTLE", "TORTOISE", "ALLIGATOR", "CAIMAN", "CROCODILE",
+        "REPTILE", "LIZARD", "IGUANA", "GECKO",
+    }
+    # Check reptiles before mammals so names like "GOPHER TORTOISE" classify correctly.
+    if words & reptiles:
         return "Reptiles"
+    if words & mammals:
+        return "Mammals"
     if words & {"FROG", "TOAD", "AMPHIBIAN"}:
         return "Other"
     return "Birds"

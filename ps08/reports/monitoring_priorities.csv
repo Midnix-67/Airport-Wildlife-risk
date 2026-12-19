@@ -1,101 +1,101 @@
 airport_id,airport,state,month,phase_of_flight,record_count,damaging_count,avg_predicted_risk,top_species_group,actual_damaging_rate,risk_category,top_contributing_factors
-ZZZZ,UNKNOWN,UNKNOWN,12,EN ROUTE,52,22,0.8696,Birds,0.4231,High,phase_of_flight; height_band; airport_id
-ZZZZ,UNKNOWN,UNKNOWN,1,EN ROUTE,50,18,0.858,Birds,0.36,High,phase_of_flight; height_band; airport_id
-ZZZZ,UNKNOWN,UNKNOWN,2,EN ROUTE,62,25,0.8534,Birds,0.4032,High,phase_of_flight; height_band; airport_id
-ZZZZ,UNKNOWN,UNKNOWN,3,EN ROUTE,113,41,0.8328,Birds,0.3628,High,phase_of_flight; height_band; airport_id
-ZZZZ,UNKNOWN,UNKNOWN,11,EN ROUTE,162,49,0.8051,Birds,0.3025,High,phase_of_flight; height_band; airport_id
-KJFK,JOHN F KENNEDY INTL,NY,1,APPROACH,10,5,0.7921,Birds,0.5,High,phase_of_flight; height_band; airport_id
-KSMF,SACRAMENTO INTL,CA,12,CLIMB,26,13,0.7813,Birds,0.5,High,phase_of_flight; height_band; airport_id
-KMSP,MINNEAPOLIS-ST PAUL INTL/WOLD-CHAMBERLAIN ARPT,MN,11,CLIMB,10,3,0.7694,Birds,0.3,High,phase_of_flight; height_band; airport_id
-KSMF,SACRAMENTO INTL,CA,1,CLIMB,12,4,0.7672,Birds,0.3333,High,phase_of_flight; height_band; airport_id
-KEWR,NEWARK LIBERTY INTL ARPT,NJ,2,APPROACH,10,1,0.7649,Birds,0.1,High,phase_of_flight; height_band; airport_id
-KMCO,ORLANDO INTL,FL,12,CLIMB,10,1,0.7647,Birds,0.1,High,phase_of_flight; height_band; airport_id
-KMCO,ORLANDO INTL,FL,1,CLIMB,11,2,0.7594,Birds,0.1818,High,phase_of_flight; height_band; airport_id
-KSLC,SALT LAKE CITY INTL,UT,11,APPROACH,27,6,0.742,Birds,0.2222,High,phase_of_flight; height_band; airport_id
-ZZZZ,UNKNOWN,UNKNOWN,4,EN ROUTE,244,48,0.7414,Birds,0.1967,High,phase_of_flight; height_band; airport_id
-KSMF,SACRAMENTO INTL,CA,11,CLIMB,13,6,0.7408,Birds,0.4615,High,phase_of_flight; height_band; airport_id
-KEWR,NEWARK LIBERTY INTL ARPT,NJ,12,APPROACH,12,6,0.733,Birds,0.5,High,phase_of_flight; height_band; airport_id
-KBUR,BOB HOPE ARPT,CA,3,APPROACH,10,0,0.7296,Birds,0.0,High,phase_of_flight; height_band; airport_id
-KGFK,GRAND FORKS INTL,ND,4,APPROACH,11,3,0.7278,Birds,0.2727,High,phase_of_flight; height_band; airport_id
-KJFK,JOHN F KENNEDY INTL,NY,3,APPROACH,21,5,0.7257,Birds,0.2381,High,phase_of_flight; height_band; airport_id
-KDEN,DENVER INTL AIRPORT,CO,11,CLIMB,10,5,0.7223,Birds,0.5,High,phase_of_flight; height_band; airport_id
-KDJT,PRESIDENT DONALD J. TRUMP INTERNATIONAL AIRPORT,FL,11,APPROACH,10,2,0.7163,Birds,0.2,High,phase_of_flight; height_band; airport_id
-KSLC,SALT LAKE CITY INTL,UT,1,APPROACH,14,4,0.7157,Birds,0.2857,High,phase_of_flight; height_band; airport_id
-KJFK,JOHN F KENNEDY INTL,NY,12,APPROACH,21,7,0.7144,Birds,0.3333,High,phase_of_flight; height_band; airport_id
-ZZZZ,UNKNOWN,UNKNOWN,6,EN ROUTE,93,26,0.7019,Birds,0.2796,High,phase_of_flight; height_band; airport_id
-KEWR,NEWARK LIBERTY INTL ARPT,NJ,1,APPROACH,14,3,0.6921,Birds,0.2143,High,phase_of_flight; height_band; airport_id
-ZZZZ,UNKNOWN,UNKNOWN,7,EN ROUTE,116,23,0.6916,Birds,0.1983,High,phase_of_flight; height_band; airport_id
-KSFB,ORLANDO SANFORD INTL ARPT,FL,3,APPROACH,12,6,0.6897,Birds,0.5,High,phase_of_flight; height_band; airport_id
-KEWR,NEWARK LIBERTY INTL ARPT,NJ,3,APPROACH,18,4,0.6887,Birds,0.2222,High,phase_of_flight; height_band; airport_id
-KSLC,SALT LAKE CITY INTL,UT,3,APPROACH,29,8,0.6824,Birds,0.2759,High,phase_of_flight; height_band; airport_id
-KSMF,SACRAMENTO INTL,CA,1,APPROACH,42,11,0.679,Birds,0.2619,High,phase_of_flight; height_band; airport_id
-KEUG,MAHLON SWEET FLD,OR,1,APPROACH,10,0,0.679,Birds,0.0,High,phase_of_flight; height_band; airport_id
-KMCO,ORLANDO INTL,FL,1,APPROACH,31,6,0.6779,Birds,0.1935,High,phase_of_flight; height_band; airport_id
-KHPN,WESTCHESTER COUNTY ARPT,NY,11,APPROACH,18,1,0.6765,Birds,0.0556,High,phase_of_flight; height_band; airport_id
-KIAD,WASHINGTON DULLES INTL ARPT,DC,8,CLIMB,10,1,0.6749,Birds,0.1,High,phase_of_flight; height_band; airport_id
-KEWR,NEWARK LIBERTY INTL ARPT,NJ,11,APPROACH,57,7,0.6717,Birds,0.1228,High,phase_of_flight; height_band; airport_id
-KDJT,PRESIDENT DONALD J. TRUMP INTERNATIONAL AIRPORT,FL,4,APPROACH,11,1,0.6706,Birds,0.0909,High,phase_of_flight; height_band; airport_id
-KIAH,GEORGE BUSH INTERCONTINENTAL/ HOUSTON ARPT,TX,11,CLIMB,10,2,0.6705,Birds,0.2,High,phase_of_flight; height_band; airport_id
-ZZZZ,UNKNOWN,UNKNOWN,8,EN ROUTE,182,27,0.6699,Birds,0.1484,High,phase_of_flight; height_band; airport_id
-KRSW,SOUTHWEST FLORIDA INTL ARPT,FL,2,APPROACH,15,2,0.6678,Birds,0.1333,High,phase_of_flight; height_band; airport_id
-ZZZZ,UNKNOWN,UNKNOWN,10,EN ROUTE,493,77,0.6577,Birds,0.1562,High,phase_of_flight; height_band; airport_id
-KSMF,SACRAMENTO INTL,CA,12,APPROACH,106,12,0.6553,Birds,0.1132,High,phase_of_flight; height_band; airport_id
-KSLC,SALT LAKE CITY INTL,UT,10,APPROACH,68,14,0.6553,Birds,0.2059,High,phase_of_flight; height_band; airport_id
-KJFK,JOHN F KENNEDY INTL,NY,4,APPROACH,23,1,0.6536,Birds,0.0435,High,phase_of_flight; height_band; airport_id
-KMCO,ORLANDO INTL,FL,2,APPROACH,31,6,0.6534,Birds,0.1935,High,phase_of_flight; height_band; airport_id
-KTEB,TETERBORO AIRPORT,NJ,10,APPROACH,14,3,0.6524,Birds,0.2143,High,phase_of_flight; height_band; airport_id
-ZZZZ,UNKNOWN,UNKNOWN,9,EN ROUTE,454,63,0.648,Birds,0.1388,High,phase_of_flight; height_band; airport_id
-KMSP,MINNEAPOLIS-ST PAUL INTL/WOLD-CHAMBERLAIN ARPT,MN,10,CLIMB,10,2,0.647,Birds,0.2,High,phase_of_flight; height_band; airport_id
-KDAB,DAYTONA BEACH INTL,FL,10,APPROACH,16,4,0.6437,Birds,0.25,High,phase_of_flight; height_band; airport_id
-KBOS,GENERAL EDWARD LAWRENCE LOGAN INTL ARPT,MA,8,CLIMB,11,0,0.6419,Birds,0.0,High,phase_of_flight; height_band; airport_id
-KJFK,JOHN F KENNEDY INTL,NY,11,APPROACH,68,7,0.6418,Birds,0.1029,High,phase_of_flight; height_band; airport_id
-KMSP,MINNEAPOLIS-ST PAUL INTL/WOLD-CHAMBERLAIN ARPT,MN,3,APPROACH,11,2,0.6411,Birds,0.1818,High,phase_of_flight; height_band; airport_id
-KTEB,TETERBORO AIRPORT,NJ,9,APPROACH,17,2,0.6399,Birds,0.1176,High,phase_of_flight; height_band; airport_id
-KBOS,GENERAL EDWARD LAWRENCE LOGAN INTL ARPT,MA,3,APPROACH,13,2,0.6376,Birds,0.1538,High,phase_of_flight; height_band; airport_id
-KMSP,MINNEAPOLIS-ST PAUL INTL/WOLD-CHAMBERLAIN ARPT,MN,11,APPROACH,17,4,0.6358,Birds,0.2353,High,phase_of_flight; height_band; airport_id
-KSFB,ORLANDO SANFORD INTL ARPT,FL,2,APPROACH,17,2,0.6358,Birds,0.1176,High,phase_of_flight; height_band; airport_id
-ZZZZ,UNKNOWN,UNKNOWN,5,EN ROUTE,293,36,0.6346,Birds,0.1229,High,phase_of_flight; height_band; airport_id
-KMCO,ORLANDO INTL,FL,3,APPROACH,35,3,0.633,Birds,0.0857,High,phase_of_flight; height_band; airport_id
-KLGA,LA GUARDIA ARPT,NY,3,APPROACH,10,3,0.6326,Birds,0.3,High,phase_of_flight; height_band; airport_id
-KOMA,EPPLEY AIRFIELD,NE,11,APPROACH,17,6,0.6297,Birds,0.3529,High,phase_of_flight; height_band; airport_id
-KONT,ONTARIO INTL ARPT,CA,3,APPROACH,13,0,0.6256,Birds,0.0,Medium,phase_of_flight; height_band; airport_id
-KDEN,DENVER INTL AIRPORT,CO,1,APPROACH,13,1,0.6241,Birds,0.0769,Medium,phase_of_flight; height_band; airport_id
-KDFW,DALLAS/FORT WORTH INTL ARPT,TX,11,CLIMB,13,0,0.624,Birds,0.0,Medium,phase_of_flight; height_band; airport_id
-KRIC,RICHMOND INTL,VA,11,APPROACH,13,0,0.6225,Birds,0.0,Medium,phase_of_flight; height_band; airport_id
-KSAN,SAN DIEGO INTL,CA,11,APPROACH,11,0,0.6215,Birds,0.0,Medium,phase_of_flight; height_band; airport_id
-KSRQ,SARASOTA-BRADENTON INTL ARPT,FL,4,APPROACH,14,2,0.6205,Birds,0.1429,Medium,phase_of_flight; height_band; airport_id
-KSMF,SACRAMENTO INTL,CA,11,APPROACH,65,15,0.6204,Birds,0.2308,Medium,phase_of_flight; height_band; airport_id
-KLAX,LOS ANGELES INTL,CA,1,APPROACH,13,3,0.6204,Birds,0.2308,Medium,phase_of_flight; height_band; airport_id
-KPHL,PHILADELPHIA INTL,PA,11,CLIMB,11,2,0.6177,Birds,0.1818,Medium,phase_of_flight; height_band; airport_id
-KSBA,SANTA BARBARA MUNICIPAL,CA,3,APPROACH,11,3,0.6177,Birds,0.2727,Medium,phase_of_flight; height_band; airport_id
-KORD,CHICAGO O'HARE INTL ARPT,IL,3,APPROACH,15,2,0.6157,Birds,0.1333,Medium,phase_of_flight; height_band; airport_id
-KSMF,SACRAMENTO INTL,CA,3,APPROACH,21,4,0.6154,Birds,0.1905,Medium,phase_of_flight; height_band; airport_id
-KIAD,WASHINGTON DULLES INTL ARPT,DC,11,APPROACH,12,1,0.6137,Birds,0.0833,Medium,phase_of_flight; height_band; airport_id
-KMCO,ORLANDO INTL,FL,8,CLIMB,13,2,0.6134,Birds,0.1538,Medium,phase_of_flight; height_band; airport_id
-KTPA,TAMPA INTL,FL,11,APPROACH,25,2,0.6127,Birds,0.08,Medium,phase_of_flight; height_band; airport_id
-KSJC,NORMAN Y. MINETA SAN JOSE INTL ARPT,CA,11,APPROACH,10,1,0.6119,Birds,0.1,Medium,phase_of_flight; height_band; airport_id
-KRSW,SOUTHWEST FLORIDA INTL ARPT,FL,12,APPROACH,10,3,0.6118,Birds,0.3,Medium,phase_of_flight; height_band; airport_id
-KLAX,LOS ANGELES INTL,CA,2,APPROACH,14,4,0.6112,Birds,0.2857,Medium,phase_of_flight; height_band; airport_id
-KBOS,GENERAL EDWARD LAWRENCE LOGAN INTL ARPT,MA,12,APPROACH,14,2,0.6093,Birds,0.1429,Medium,phase_of_flight; height_band; airport_id
-KGSO,PIEDMONT TRIAD INTL,NC,10,CLIMB,10,1,0.6084,Birds,0.1,Medium,phase_of_flight; height_band; airport_id
-KSEA,SEATTLE-TACOMA INTL,WA,5,CLIMB,11,2,0.6071,Birds,0.1818,Medium,phase_of_flight; height_band; airport_id
-KLIT,BILL AND HILLARY CLINTON NATL ARPT/ADAMS FIELD,AR,11,APPROACH,14,3,0.6055,Birds,0.2143,Medium,phase_of_flight; height_band; airport_id
-KSLC,SALT LAKE CITY INTL,UT,6,CLIMB,11,3,0.6045,Birds,0.2727,Medium,phase_of_flight; height_band; airport_id
-KDEN,DENVER INTL AIRPORT,CO,3,APPROACH,13,4,0.6041,Birds,0.3077,Medium,phase_of_flight; height_band; airport_id
-KPDX,PORTLAND INTL (OR),OR,9,CLIMB,10,0,0.6034,Birds,0.0,Medium,phase_of_flight; height_band; airport_id
-KBOS,GENERAL EDWARD LAWRENCE LOGAN INTL ARPT,MA,11,TAKE-OFF RUN,10,0,0.601,Birds,0.0,Medium,phase_of_flight; height_band; airport_id
-KIAD,WASHINGTON DULLES INTL ARPT,DC,4,APPROACH,15,2,0.5978,Birds,0.1333,Medium,phase_of_flight; height_band; airport_id
-KSFB,ORLANDO SANFORD INTL ARPT,FL,4,APPROACH,17,3,0.5973,Birds,0.1765,Medium,phase_of_flight; height_band; airport_id
-KSJC,NORMAN Y. MINETA SAN JOSE INTL ARPT,CA,3,APPROACH,13,1,0.5967,Birds,0.0769,Medium,phase_of_flight; height_band; airport_id
-KMCO,ORLANDO INTL,FL,10,CLIMB,21,2,0.5929,Birds,0.0952,Medium,phase_of_flight; height_band; airport_id
-KSAN,SAN DIEGO INTL,CA,4,APPROACH,12,1,0.5928,Birds,0.0833,Medium,phase_of_flight; height_band; airport_id
-KSMF,SACRAMENTO INTL,CA,2,APPROACH,21,3,0.5908,Birds,0.1429,Medium,phase_of_flight; height_band; airport_id
-KSLC,SALT LAKE CITY INTL,UT,9,APPROACH,65,10,0.5898,Birds,0.1538,Medium,phase_of_flight; height_band; airport_id
-KDFW,DALLAS/FORT WORTH INTL ARPT,TX,4,CLIMB,18,3,0.5892,Birds,0.1667,Medium,phase_of_flight; height_band; airport_id
-KLAX,LOS ANGELES INTL,CA,3,APPROACH,24,3,0.5859,Birds,0.125,Medium,phase_of_flight; height_band; airport_id
-KSEA,SEATTLE-TACOMA INTL,WA,11,APPROACH,12,0,0.5831,Birds,0.0,Medium,phase_of_flight; height_band; airport_id
-KLGA,LA GUARDIA ARPT,NY,11,APPROACH,58,8,0.5789,Birds,0.1379,Medium,phase_of_flight; height_band; airport_id
-KPDX,PORTLAND INTL (OR),OR,11,APPROACH,14,2,0.5777,Birds,0.1429,Medium,phase_of_flight; height_band; airport_id
-KDFW,DALLAS/FORT WORTH INTL ARPT,TX,2,APPROACH,14,3,0.5768,Birds,0.2143,Medium,phase_of_flight; height_band; airport_id
-KMCO,ORLANDO INTL,FL,12,APPROACH,18,1,0.5765,Birds,0.0556,Medium,phase_of_flight; height_band; airport_id
-KRSW,SOUTHWEST FLORIDA INTL ARPT,FL,3,APPROACH,23,1,0.5724,Birds,0.0435,Medium,phase_of_flight; height_band; airport_id
+ZZZZ,UNKNOWN,UNKNOWN,12,EN ROUTE,52,22,0.3725,Birds,0.4231,High,airport_id; height_band; phase_of_flight
+ZZZZ,UNKNOWN,UNKNOWN,1,EN ROUTE,50,18,0.3522,Birds,0.36,High,airport_id; height_band; phase_of_flight
+ZZZZ,UNKNOWN,UNKNOWN,2,EN ROUTE,62,25,0.3502,Birds,0.4032,High,airport_id; height_band; phase_of_flight
+KSMF,SACRAMENTO INTL,CA,12,CLIMB,26,13,0.3469,Birds,0.5,High,airport_id; height_band; phase_of_flight
+ZZZZ,UNKNOWN,UNKNOWN,3,EN ROUTE,113,41,0.3184,Birds,0.3628,High,airport_id; height_band; phase_of_flight
+KSMF,SACRAMENTO INTL,CA,1,CLIMB,12,4,0.2751,Birds,0.3333,High,airport_id; height_band; phase_of_flight
+ZZZZ,UNKNOWN,UNKNOWN,11,EN ROUTE,162,49,0.2746,Birds,0.3025,High,airport_id; height_band; phase_of_flight
+KMCO,ORLANDO INTL,FL,12,CLIMB,10,1,0.272,Birds,0.1,High,airport_id; height_band; phase_of_flight
+KSMF,SACRAMENTO INTL,CA,11,CLIMB,13,6,0.2691,Birds,0.4615,High,airport_id; height_band; phase_of_flight
+KIAH,GEORGE BUSH INTERCONTINENTAL/ HOUSTON ARPT,TX,11,CLIMB,10,2,0.2521,Birds,0.2,High,airport_id; height_band; phase_of_flight
+KMSP,MINNEAPOLIS-ST PAUL INTL/WOLD-CHAMBERLAIN ARPT,MN,11,CLIMB,10,3,0.2445,Birds,0.3,High,airport_id; height_band; phase_of_flight
+KMCO,ORLANDO INTL,FL,1,CLIMB,11,2,0.2218,Birds,0.1818,High,airport_id; height_band; phase_of_flight
+KDEN,DENVER INTL AIRPORT,CO,11,CLIMB,10,5,0.2116,Birds,0.5,High,airport_id; height_band; phase_of_flight
+KJFK,JOHN F KENNEDY INTL,NY,3,APPROACH,21,5,0.2088,Birds,0.2381,High,airport_id; height_band; phase_of_flight
+KRSW,SOUTHWEST FLORIDA INTL ARPT,FL,2,APPROACH,15,2,0.2068,Birds,0.1333,High,airport_id; height_band; phase_of_flight
+ZZZZ,UNKNOWN,UNKNOWN,6,EN ROUTE,93,26,0.2022,Birds,0.2796,High,airport_id; height_band; phase_of_flight
+KSFB,ORLANDO SANFORD INTL ARPT,FL,3,APPROACH,12,6,0.2014,Birds,0.5,High,airport_id; height_band; phase_of_flight
+KEWR,NEWARK LIBERTY INTL ARPT,NJ,2,APPROACH,10,1,0.1991,Birds,0.1,High,airport_id; height_band; phase_of_flight
+ZZZZ,UNKNOWN,UNKNOWN,4,EN ROUTE,244,48,0.1963,Birds,0.1967,High,airport_id; height_band; phase_of_flight
+KJFK,JOHN F KENNEDY INTL,NY,1,APPROACH,10,5,0.1948,Birds,0.5,High,airport_id; height_band; phase_of_flight
+KSLC,SALT LAKE CITY INTL,UT,11,APPROACH,27,6,0.192,Birds,0.2222,High,airport_id; height_band; phase_of_flight
+KGFK,GRAND FORKS INTL,ND,4,APPROACH,11,3,0.192,Birds,0.2727,High,airport_id; height_band; phase_of_flight
+KDJT,PRESIDENT DONALD J. TRUMP INTERNATIONAL AIRPORT,FL,11,APPROACH,10,2,0.1915,Birds,0.2,High,airport_id; height_band; phase_of_flight
+ZZZZ,UNKNOWN,UNKNOWN,7,EN ROUTE,116,23,0.1893,Birds,0.1983,High,airport_id; height_band; phase_of_flight
+KBUR,BOB HOPE ARPT,CA,3,APPROACH,10,0,0.1782,Birds,0.0,High,airport_id; height_band; phase_of_flight
+KEWR,NEWARK LIBERTY INTL ARPT,NJ,12,APPROACH,12,6,0.175,Birds,0.5,High,airport_id; height_band; phase_of_flight
+KPHL,PHILADELPHIA INTL,PA,11,CLIMB,11,2,0.1743,Birds,0.1818,High,airport_id; height_band; phase_of_flight
+KSMF,SACRAMENTO INTL,CA,1,APPROACH,42,11,0.1707,Birds,0.2619,High,airport_id; height_band; phase_of_flight
+ZZZZ,UNKNOWN,UNKNOWN,8,EN ROUTE,182,27,0.1699,Birds,0.1484,High,airport_id; height_band; phase_of_flight
+KSLC,SALT LAKE CITY INTL,UT,1,APPROACH,14,4,0.1663,Birds,0.2857,High,airport_id; height_band; phase_of_flight
+KEWR,NEWARK LIBERTY INTL ARPT,NJ,3,APPROACH,18,4,0.1617,Birds,0.2222,High,airport_id; height_band; phase_of_flight
+KJFK,JOHN F KENNEDY INTL,NY,12,APPROACH,21,7,0.1611,Birds,0.3333,High,airport_id; height_band; phase_of_flight
+KSLC,SALT LAKE CITY INTL,UT,3,APPROACH,29,8,0.1603,Birds,0.2759,High,airport_id; height_band; phase_of_flight
+KSMF,SACRAMENTO INTL,CA,12,APPROACH,106,12,0.1579,Birds,0.1132,High,airport_id; height_band; phase_of_flight
+KDAB,DAYTONA BEACH INTL,FL,10,APPROACH,16,4,0.1563,Birds,0.25,High,airport_id; height_band; phase_of_flight
+KDFW,DALLAS/FORT WORTH INTL ARPT,TX,11,CLIMB,13,0,0.1525,Birds,0.0,High,airport_id; height_band; phase_of_flight
+KLGA,LA GUARDIA ARPT,NY,3,APPROACH,10,3,0.1514,Birds,0.3,High,airport_id; height_band; phase_of_flight
+KEUG,MAHLON SWEET FLD,OR,1,APPROACH,10,0,0.1506,Birds,0.0,High,airport_id; height_band; phase_of_flight
+KDJT,PRESIDENT DONALD J. TRUMP INTERNATIONAL AIRPORT,FL,4,APPROACH,11,1,0.1496,Birds,0.0909,High,airport_id; height_band; phase_of_flight
+KEWR,NEWARK LIBERTY INTL ARPT,NJ,11,APPROACH,57,7,0.1486,Birds,0.1228,High,airport_id; height_band; phase_of_flight
+KSFB,ORLANDO SANFORD INTL ARPT,FL,2,APPROACH,17,2,0.1461,Birds,0.1176,High,airport_id; height_band; phase_of_flight
+ZZZZ,UNKNOWN,UNKNOWN,10,EN ROUTE,493,77,0.1459,Birds,0.1562,High,airport_id; height_band; phase_of_flight
+KOMA,EPPLEY AIRFIELD,NE,11,APPROACH,17,6,0.1449,Birds,0.3529,High,airport_id; height_band; phase_of_flight
+KSLC,SALT LAKE CITY INTL,UT,10,APPROACH,68,14,0.144,Birds,0.2059,High,airport_id; height_band; phase_of_flight
+KSMF,SACRAMENTO INTL,CA,11,APPROACH,65,15,0.1417,Birds,0.2308,High,airport_id; height_band; phase_of_flight
+KRSW,SOUTHWEST FLORIDA INTL ARPT,FL,3,APPROACH,23,1,0.1401,Birds,0.0435,High,airport_id; height_band; phase_of_flight
+KMCO,ORLANDO INTL,FL,2,APPROACH,31,6,0.1392,Birds,0.1935,High,airport_id; height_band; phase_of_flight
+KSFB,ORLANDO SANFORD INTL ARPT,FL,4,APPROACH,17,3,0.1387,Birds,0.1765,High,airport_id; height_band; phase_of_flight
+KMCO,ORLANDO INTL,FL,1,APPROACH,31,6,0.1381,Birds,0.1935,High,airport_id; height_band; phase_of_flight
+KEWR,NEWARK LIBERTY INTL ARPT,NJ,1,APPROACH,14,3,0.1381,Birds,0.2143,High,airport_id; height_band; phase_of_flight
+KFLL,FORT LAUDERDALE/HOLLYWOOD INTL,FL,2,APPROACH,17,1,0.1379,Birds,0.0588,High,airport_id; height_band; phase_of_flight
+ZZZZ,UNKNOWN,UNKNOWN,9,EN ROUTE,454,63,0.1375,Birds,0.1388,High,airport_id; height_band; phase_of_flight
+KTEB,TETERBORO AIRPORT,NJ,10,APPROACH,14,3,0.1373,Birds,0.2143,High,airport_id; height_band; phase_of_flight
+KCHS,CHARLESTON AFB/INTL ARPT,SC,11,APPROACH,11,2,0.1362,Birds,0.1818,High,airport_id; height_band; phase_of_flight
+KHPN,WESTCHESTER COUNTY ARPT,NY,11,APPROACH,18,1,0.1358,Birds,0.0556,High,airport_id; height_band; phase_of_flight
+KBOS,GENERAL EDWARD LAWRENCE LOGAN INTL ARPT,MA,3,APPROACH,13,2,0.134,Birds,0.1538,High,airport_id; height_band; phase_of_flight
+KSRQ,SARASOTA-BRADENTON INTL ARPT,FL,4,APPROACH,14,2,0.1334,Birds,0.1429,High,airport_id; height_band; phase_of_flight
+KMSP,MINNEAPOLIS-ST PAUL INTL/WOLD-CHAMBERLAIN ARPT,MN,3,APPROACH,11,2,0.1323,Birds,0.1818,High,airport_id; height_band; phase_of_flight
+ZZZZ,UNKNOWN,UNKNOWN,5,EN ROUTE,293,36,0.1322,Birds,0.1229,High,airport_id; height_band; phase_of_flight
+KDEN,DENVER INTL AIRPORT,CO,1,APPROACH,13,1,0.1319,Birds,0.0769,High,airport_id; height_band; phase_of_flight
+KSMF,SACRAMENTO INTL,CA,3,APPROACH,21,4,0.1305,Birds,0.1905,High,airport_id; height_band; phase_of_flight
+KMSP,MINNEAPOLIS-ST PAUL INTL/WOLD-CHAMBERLAIN ARPT,MN,11,APPROACH,17,4,0.1298,Birds,0.2353,High,airport_id; height_band; phase_of_flight
+KATL,HARTSFIELD - JACKSON ATLANTA INTL ARPT,GA,11,CLIMB,10,2,0.1292,Birds,0.2,High,airport_id; height_band; phase_of_flight
+KDEN,DENVER INTL AIRPORT,CO,3,APPROACH,13,4,0.1284,Birds,0.3077,High,airport_id; height_band; phase_of_flight
+KRSW,SOUTHWEST FLORIDA INTL ARPT,FL,12,APPROACH,10,3,0.1277,Birds,0.3,High,airport_id; height_band; phase_of_flight
+KTPA,TAMPA INTL,FL,11,APPROACH,25,2,0.1274,Birds,0.08,High,airport_id; height_band; phase_of_flight
+KIAD,WASHINGTON DULLES INTL ARPT,DC,11,APPROACH,12,1,0.1258,Birds,0.0833,High,airport_id; height_band; phase_of_flight
+KMCO,ORLANDO INTL,FL,3,APPROACH,35,3,0.1257,Birds,0.0857,High,airport_id; height_band; phase_of_flight
+KJAX,JACKSONVILLE INTL,FL,3,APPROACH,10,0,0.1242,Birds,0.0,High,airport_id; height_band; phase_of_flight
+KJFK,JOHN F KENNEDY INTL,NY,11,APPROACH,68,7,0.1228,Birds,0.1029,High,airport_id; height_band; phase_of_flight
+KSTL,LAMBERT-ST LOUIS INTL,MO,11,CLIMB,10,0,0.1206,Birds,0.0,Medium,airport_id; height_band; phase_of_flight
+KIAD,WASHINGTON DULLES INTL ARPT,DC,8,CLIMB,10,1,0.1202,Birds,0.1,Medium,airport_id; height_band; phase_of_flight
+KLIT,BILL AND HILLARY CLINTON NATL ARPT/ADAMS FIELD,AR,11,APPROACH,14,3,0.1196,Birds,0.2143,Medium,airport_id; height_band; phase_of_flight
+KMEM,MEMPHIS INTL,TN,11,CLIMB,11,2,0.1193,Birds,0.1818,Medium,airport_id; height_band; phase_of_flight
+KMCO,ORLANDO INTL,FL,8,CLIMB,13,2,0.1191,Birds,0.1538,Medium,airport_id; height_band; phase_of_flight
+KBOS,GENERAL EDWARD LAWRENCE LOGAN INTL ARPT,MA,8,CLIMB,11,0,0.119,Birds,0.0,Medium,airport_id; height_band; phase_of_flight
+KMIA,MIAMI INTL,FL,1,APPROACH,12,1,0.1173,Birds,0.0833,Medium,airport_id; height_band; phase_of_flight
+KRIC,RICHMOND INTL,VA,11,APPROACH,13,0,0.1168,Birds,0.0,Medium,airport_id; height_band; phase_of_flight
+KTEB,TETERBORO AIRPORT,NJ,9,APPROACH,17,2,0.1166,Birds,0.1176,Medium,airport_id; height_band; phase_of_flight
+KSLC,SALT LAKE CITY INTL,UT,6,CLIMB,11,3,0.1161,Birds,0.2727,Medium,airport_id; height_band; phase_of_flight
+KDCA,RONALD REAGAN WASHINGTON NATIONAL ARPT,DC,3,APPROACH,16,1,0.1158,Birds,0.0625,Medium,airport_id; height_band; phase_of_flight
+KLAX,LOS ANGELES INTL,CA,2,APPROACH,14,4,0.1157,Birds,0.2857,Medium,airport_id; height_band; phase_of_flight
+KSMF,SACRAMENTO INTL,CA,2,APPROACH,21,3,0.1152,Birds,0.1429,Medium,airport_id; height_band; phase_of_flight
+KMEM,MEMPHIS INTL,TN,2,APPROACH,18,2,0.1151,Birds,0.1111,Medium,airport_id; height_band; phase_of_flight
+KDFW,DALLAS/FORT WORTH INTL ARPT,TX,4,CLIMB,18,3,0.1143,Birds,0.1667,Medium,airport_id; height_band; phase_of_flight
+KBWI,BALTIMORE/WASH INTL THURGOOD MARSHAL ARPT,MD,3,APPROACH,17,1,0.1136,Birds,0.0588,Medium,airport_id; height_band; phase_of_flight
+KSDF,MUHAMMAD ALI INTERNATIONAL,KY,3,APPROACH,20,2,0.1134,Birds,0.1,Medium,airport_id; height_band; phase_of_flight
+KLGA,LA GUARDIA ARPT,NY,12,APPROACH,24,1,0.1128,Birds,0.0417,Medium,airport_id; height_band; phase_of_flight
+KMCO,ORLANDO INTL,FL,12,APPROACH,18,1,0.111,Birds,0.0556,Medium,airport_id; height_band; phase_of_flight
+KOAK,METRO OAKLAND INTL,CA,2,APPROACH,12,1,0.1103,Birds,0.0833,Medium,airport_id; height_band; phase_of_flight
+KHOU,WILLIAM P HOBBY ARPT,TX,4,CLIMB,14,2,0.1101,Birds,0.1429,Medium,airport_id; height_band; phase_of_flight
+KORD,CHICAGO O'HARE INTL ARPT,IL,3,APPROACH,15,2,0.1096,Birds,0.1333,Medium,airport_id; height_band; phase_of_flight
+KMSP,MINNEAPOLIS-ST PAUL INTL/WOLD-CHAMBERLAIN ARPT,MN,10,CLIMB,10,2,0.1096,Birds,0.2,Medium,airport_id; height_band; phase_of_flight
+KDFW,DALLAS/FORT WORTH INTL ARPT,TX,2,APPROACH,14,3,0.1094,Birds,0.2143,Medium,airport_id; height_band; phase_of_flight
+KPDX,PORTLAND INTL (OR),OR,9,CLIMB,10,0,0.1091,Birds,0.0,Medium,airport_id; height_band; phase_of_flight
+KPHX,PHOENIX SKY HARBOR INTL ARPT,AZ,3,APPROACH,20,3,0.1073,Birds,0.15,Medium,airport_id; height_band; phase_of_flight
+KSAN,SAN DIEGO INTL,CA,4,APPROACH,12,1,0.1072,Birds,0.0833,Medium,airport_id; height_band; phase_of_flight
+KSLC,SALT LAKE CITY INTL,UT,9,APPROACH,65,10,0.107,Birds,0.1538,Medium,airport_id; height_band; phase_of_flight
+KJFK,JOHN F KENNEDY INTL,NY,4,APPROACH,23,1,0.107,Birds,0.0435,Medium,airport_id; height_band; phase_of_flight
+KSJC,NORMAN Y. MINETA SAN JOSE INTL ARPT,CA,3,APPROACH,13,1,0.1069,Birds,0.0769,Medium,airport_id; height_band; phase_of_flight

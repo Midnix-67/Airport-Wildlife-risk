@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+  --bg: #050814;
+  --surface: rgba(14, 18, 32, 0.82);
+  --surface-strong: rgba(18, 22, 34, 0.92);
+  --border: rgba(165, 216, 255, 0.16);
+  --ink: #f4f7ff;
+  --muted: #a6b4d0;
+  --accent: #38bdf8;
+  --scrollbar-thumb: rgba(165, 216, 255, 0.36);
+  --scrollbar-track: rgba(5, 8, 20, 0.5);
+  --font-sans: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+}

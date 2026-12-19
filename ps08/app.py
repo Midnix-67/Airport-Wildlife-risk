@@ -501,7 +501,7 @@ def render_predictor() -> None:
 
     with st.form("risk_form"):
         c1, c2, c3 = st.columns(3)
-        month = c1.selectbox("Month", options=list(range(1, 13)), index=10)
+        month = c1.selectbox("Month", options=list(range(1, 13)), index=6)
         quarter = (month - 1) // 3 + 1
         season = (
             "WINTER" if month in (12, 1, 2)
@@ -511,21 +511,22 @@ def render_predictor() -> None:
         )
         is_weekend = 1.0 if c1.checkbox("Weekend flight?") else 0.0
 
-        def pick(col_widget, key: str, label: str) -> str:
+        def pick(col_widget, key: str, label: str, preferred: str | None = None) -> str:
             opts = options.get(key, ["UNKNOWN"])
-            return col_widget.selectbox(label, options=opts, index=0)
+            idx = opts.index(preferred) if preferred in opts else 0
+            return col_widget.selectbox(label, options=opts, index=idx)
 
-        day_of_week = pick(c1, "day_of_week", "Day of week")
-        state = pick(c1, "state", "State")
-        airport_id = pick(c2, "airport_id", "Airport ID")
-        phase = pick(c2, "phase_of_flight", "Phase of flight")
-        time_of_day = pick(c2, "time_of_day", "Time of day") if "time_of_day" in meta.get("categorical_features", []) else "UNKNOWN"
-        sky = pick(c2, "sky", "Sky condition")
-        precip = pick(c2, "precipitation", "Precipitation")
-        species_grp = pick(c3, "species_group", "Species group")
-        height_b = pick(c3, "height_band", "Height band")
-        speed_b = pick(c3, "speed_band", "Speed band")
-        struck_b = pick(c3, "num_struck_band", "Number struck band")
+        day_of_week = pick(c1, "day_of_week", "Day of week", "MONDAY")
+        state = pick(c1, "state", "State", "CO")
+        airport_id = pick(c2, "airport_id", "Airport ID", "KDEN")
+        phase = pick(c2, "phase_of_flight", "Phase of flight", "APPROACH")
+        time_of_day = pick(c2, "time_of_day", "Time of day", "DAY") if "time_of_day" in meta.get("categorical_features", []) else "UNKNOWN"
+        sky = pick(c2, "sky", "Sky condition", "NO CLOUD")
+        precip = pick(c2, "precipitation", "Precipitation", "UNKNOWN")
+        species_grp = pick(c3, "species_group", "Species group", "BIRDS")
+        height_b = pick(c3, "height_band", "Height band", "0-500 FT")
+        speed_b = pick(c3, "speed_band", "Speed band", "UNKNOWN")
+        struck_b = pick(c3, "num_struck_band", "Number struck band", "1")
 
         submitted = st.form_submit_button("Predict Damage Risk")
 
@@ -553,8 +554,16 @@ def render_predictor() -> None:
         prob = float(pipeline.predict_proba(input_df)[0, 1])
         cuts = meta.get("category_cutoffs", {"high": 0.6, "medium": 0.35})
         band = "High" if prob >= cuts["high"] else ("Medium" if prob >= cuts["medium"] else "Low")
-        st.success(f"Estimated damaging-strike risk score: **{prob * 100:.1f}%** — Risk category: **{band}**")
-        st.caption("Estimated from reported strikes; supports, not replaces, expert judgement.")
+        base_rate = float(meta.get("base_rate", 0.067))
+        mult = prob / max(base_rate, 1e-6)
+        st.success(
+            f"Estimated damaging-strike probability: **{prob * 100:.1f}%** "
+            f"(**{mult:.1f}×** average `{base_rate * 100:.1f}%`) — Risk category: **{band}**"
+        )
+        st.caption(
+            f"Cut-offs: Low `< {cuts['medium']*100:.1f}%`, Medium `{cuts['medium']*100:.1f}%–{cuts['high']*100:.1f}%`, "
+            f"High `≥ {cuts['high']*100:.1f}%`. Estimated from reported strikes; supports, not replaces, expert judgement."
+        )
 
     st.divider()
     left, right = st.columns(2)

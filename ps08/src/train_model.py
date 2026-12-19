@@ -428,43 +428,54 @@ def main() -> None:
     print(f"Simple rule baseline: predict damaging when phase_of_flight == '{rule_phase}'")
 
     tuning_log: list[dict[str, Any]] = []
-    best_xgb_cfg: dict[str, Any] = {"max_depth": 4, "learning_rate": 0.05}
+    best_xgb_cfg: dict[str, Any] = {"max_depth": 4, "learning_rate": 0.05, "scale_pos_weight": 1.0}
     best_xgb_val_ap = -1.0
     best_xgb_iters = 200
     pre_tr = make_preprocessor(X_tr, scale=False)
     X_tr_enc = pre_tr.fit_transform(X_tr, y_tr)
     X_va_enc = pre_tr.transform(X_va)
 
-    for max_depth in (4, 6):
-        for lr in (0.03, 0.05):
-            clf_tune = XGBClassifier(
-                n_estimators=500,
-                max_depth=max_depth,
-                learning_rate=lr,
-                min_child_weight=5,
-                subsample=0.8,
-                colsample_bytree=0.8,
-                reg_lambda=2.0,
-                scale_pos_weight=round(spw_tr, 4),
-                tree_method="hist",
-                eval_metric="aucpr",
-                early_stopping_rounds=40,
-                random_state=SEED,
-                n_jobs=-1,
-            )
-            clf_tune.fit(X_tr_enc, y_tr, eval_set=[(X_va_enc, y_va)], verbose=False)
-            va_probs = clf_tune.predict_proba(X_va_enc)[:, 1]
-            va_ap = float(average_precision_score(y_va, va_probs))
-            bi = int(clf_tune.best_iteration) + 1
-            tuning_log.append({"max_depth": max_depth, "learning_rate": lr, "best_iter": bi, "val_pr_auc": round(va_ap, 4)})
-            if va_ap > best_xgb_val_ap:
-                best_xgb_val_ap = va_ap
-                best_xgb_cfg = {"max_depth": max_depth, "learning_rate": lr}
-                best_xgb_iters = bi
+    # Compare unweighted (calibrated natural probabilities) vs inverse-class weighted on validation only.
+    for spw_cand in (1.0, round(spw_tr, 4)):
+        for max_depth in (4, 6):
+            for lr in (0.03, 0.05):
+                clf_tune = XGBClassifier(
+                    n_estimators=500,
+                    max_depth=max_depth,
+                    learning_rate=lr,
+                    min_child_weight=5,
+                    subsample=0.8,
+                    colsample_bytree=0.8,
+                    reg_lambda=2.0,
+                    scale_pos_weight=spw_cand,
+                    tree_method="hist",
+                    eval_metric="aucpr",
+                    early_stopping_rounds=40,
+                    random_state=SEED,
+                    n_jobs=-1,
+                )
+                clf_tune.fit(X_tr_enc, y_tr, eval_set=[(X_va_enc, y_va)], verbose=False)
+                va_probs = clf_tune.predict_proba(X_va_enc)[:, 1]
+                va_ap = float(average_precision_score(y_va, va_probs))
+                bi = int(clf_tune.best_iteration) + 1
+                tuning_log.append({
+                    "scale_pos_weight": spw_cand,
+                    "max_depth": max_depth,
+                    "learning_rate": lr,
+                    "best_iter": bi,
+                    "val_pr_auc": round(va_ap, 4),
+                    "val_brier": round(float(brier_score_loss(y_va, va_probs)), 4),
+                })
+                if va_ap > best_xgb_val_ap:
+                    best_xgb_val_ap = va_ap
+                    best_xgb_cfg = {"max_depth": max_depth, "learning_rate": lr, "scale_pos_weight": spw_cand}
+                    best_xgb_iters = bi
 
     print(f"XGBoost val-tuned config: {best_xgb_cfg}, best_iter={best_xgb_iters}, val_PR-AUC={best_xgb_val_ap:.4f}")
 
     def build_model_map(spw: float, xgb_iters: int) -> dict[str, tuple[Pipeline, bool]]:
+        chosen_spw = float(best_xgb_cfg["scale_pos_weight"])
+        xgb_spw = 1.0 if chosen_spw == 1.0 else round(spw, 4)
         return {
             "Baseline (Dummy prior)": (
                 Pipeline([("preprocessor", make_preprocessor(X_tr, scale=False)), ("classifier", DummyClassifier(strategy="prior"))]),
@@ -496,7 +507,7 @@ def main() -> None:
                         subsample=0.8,
                         colsample_bytree=0.8,
                         reg_lambda=2.0,
-                        scale_pos_weight=round(spw, 4),
+                        scale_pos_weight=xgb_spw,
                         tree_method="hist",
                         eval_metric="aucpr",
                         random_state=SEED,
@@ -598,6 +609,7 @@ def main() -> None:
     plot_feature_importance(fi_df, args.reports_dir / "feature_importance.png")
 
     # Refit final production XGBoost on ALL labeled rows (using validated config).
+    final_spw = 1.0 if float(best_xgb_cfg["scale_pos_weight"]) == 1.0 else round(spw_all, 4)
     final_pre = make_preprocessor(X, scale=False)
     final_pipe = Pipeline([
         ("preprocessor", final_pre),
@@ -609,7 +621,7 @@ def main() -> None:
             subsample=0.8,
             colsample_bytree=0.8,
             reg_lambda=2.0,
-            scale_pos_weight=round(spw_all, 4),
+            scale_pos_weight=final_spw,
             tree_method="hist",
             eval_metric="aucpr",
             random_state=SEED,
@@ -665,7 +677,7 @@ def main() -> None:
         "cv_folds": 0,
         "alert_threshold": xgb_thr,
         "category_cutoffs": {"high": high_cut, "medium": med_cut},
-        "scale_pos_weight": round(spw_all, 4),
+        "scale_pos_weight": final_spw,
         "xgb_best_iteration": best_xgb_iters,
         "xgb_params": best_xgb_cfg,
         "tuning_log": tuning_log,
@@ -735,7 +747,7 @@ def main() -> None:
     )
     factors_md = "\n".join(plain_factor_lines(fi_df, feature_rates, float(y.mean())))
     tune_md = "\n".join(
-        f"| {t['max_depth']} | {t['learning_rate']} | {t['best_iter']} | {t['val_pr_auc']:.4f} |"
+        f"| {t['scale_pos_weight']} | {t['max_depth']} | {t['learning_rate']} | {t['best_iter']} | {t['val_pr_auc']:.4f} | {t['val_brier']:.4f} |"
         for t in tuning_log
     )
     card = f"""# Model Card — PS08 Airport Wildlife Damage-Risk Model
@@ -773,8 +785,8 @@ Random-guess PR-AUC baseline (test positive rate): **`{y_te.mean():.3f}`**. Vali
 {res_md}
 
 ### XGBoost Validation Tuning Log
-| `max_depth` | `learning_rate` | `best_iter` | Val PR-AUC |
-|---:|---:|---:|---:|
+| `scale_pos_weight` | `max_depth` | `learning_rate` | `best_iter` | Val PR-AUC | Val Brier |
+|---:|---:|---:|---:|---:|---:|
 {tune_md}
 
 ## 6. Calibration

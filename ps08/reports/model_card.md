@@ -30,43 +30,46 @@ Random-guess PR-AUC baseline (test positive rate): **`0.053`**. Validation PR-AU
 
 | Model | PR-AUC | ROC-AUC | Brier | Threshold | Precision | Recall | F1 | PR-AUC 95% CI |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| XGBoost | 0.211 | 0.746 | 0.136 | 0.628 | 0.250 | 0.316 | 0.279 | [0.184, 0.242] |
-| Random Forest | 0.185 | 0.738 | 0.179 | 0.555 | 0.220 | 0.339 | 0.267 | — |
-| XGBoost (sigmoid-calibrated) | 0.153 | 0.709 | 0.049 | 0.072 | 0.147 | 0.380 | 0.212 | [0.134, 0.175] |
-| Logistic Regression | 0.152 | 0.703 | 0.173 | 0.655 | 0.197 | 0.276 | 0.230 | — |
+| XGBoost | 0.214 | 0.749 | 0.046 | 0.121 | 0.250 | 0.333 | 0.285 | [0.186, 0.248] |
+| Random Forest | 0.187 | 0.736 | 0.178 | 0.566 | 0.234 | 0.308 | 0.266 | — |
+| Logistic Regression | 0.152 | 0.703 | 0.173 | 0.653 | 0.196 | 0.280 | 0.230 | — |
 | Baseline (Top phase rule) | 0.062 | 0.527 | 0.069 | 0.500 | 0.169 | 0.075 | 0.104 | — |
 | Baseline (Dummy prior) | 0.053 | 0.500 | 0.051 | 0.500 | 0.000 | 0.000 | 0.000 | — |
 
 ### XGBoost Validation Tuning Log
-| `max_depth` | `learning_rate` | `best_iter` | Val PR-AUC |
-|---:|---:|---:|---:|
-| 4 | 0.03 | 180 | 0.2054 |
-| 4 | 0.05 | 472 | 0.2136 |
-| 6 | 0.03 | 323 | 0.2123 |
-| 6 | 0.05 | 107 | 0.2130 |
+| `scale_pos_weight` | `max_depth` | `learning_rate` | `best_iter` | Val PR-AUC | Val Brier |
+|---:|---:|---:|---:|---:|---:|
+| 1.0 | 4 | 0.03 | 392 | 0.2183 | 0.0499 |
+| 1.0 | 4 | 0.05 | 249 | 0.2202 | 0.0498 |
+| 1.0 | 6 | 0.03 | 130 | 0.2227 | 0.0499 |
+| 1.0 | 6 | 0.05 | 130 | 0.2229 | 0.0497 |
+| 12.6286 | 4 | 0.03 | 454 | 0.2094 | 0.1596 |
+| 12.6286 | 4 | 0.05 | 291 | 0.2105 | 0.1601 |
+| 12.6286 | 6 | 0.03 | 257 | 0.2142 | 0.1599 |
+| 12.6286 | 6 | 0.05 | 147 | 0.2114 | 0.1575 |
 
 ## 6. Calibration
-Sigmoid calibration tested (raw Brier=0.136, cal Brier=0.049). Scores are best interpreted as relative risk scores calibrated against reported strikes. See `reports/calibration.png`.
+Sigmoid calibration tested (raw Brier=0.046, cal Brier=0.049). Scores are best interpreted as relative risk scores calibrated against reported strikes. See `reports/calibration.png`.
 
 ## 7. Top Contributing Factors (Association, Not Causation)
 Global permutation importance on the held-out test set (`scoring="average_precision"`, `reports/feature_importance.png`):
 
-- **`phase_of_flight`** (PR-AUC drop `0.0519`): reported damaging rate is highest for `EN ROUTE` (19.7%, n=2,314) vs `TAXI` (1.7%, n=232); overall average is 6.7%.
-- **`height_band`** (PR-AUC drop `0.0452`): reported damaging rate is highest for `501-2000 FT` (13.1%, n=8,509) vs `UNKNOWN` (4.8%, n=30,479); overall average is 6.7%.
-- **`airport_id`** (PR-AUC drop `0.0434`): reported damaging rate is highest for `KVRB` (30.5%, n=59) vs `KBTV` (0.0%, n=60); overall average is 6.7%.
-- **`time_of_day`** (PR-AUC drop `0.0273`): reported damaging rate is highest for `DAWN` (7.4%, n=1,760) vs `UNKNOWN` (5.1%, n=9,594); overall average is 6.7%.
-- **`species_group`** (PR-AUC drop `0.0250`): reported damaging rate is highest for `MAMMALS` (9.2%, n=2,526) vs `BIRDS` (6.6%, n=73,474); overall average is 6.7%.
+- **`airport_id`** (PR-AUC drop `0.0595`): reported damaging rate is highest for `KVRB` (30.5%, n=59) vs `KBTV` (0.0%, n=60); overall average is 6.7%.
+- **`height_band`** (PR-AUC drop `0.0541`): reported damaging rate is highest for `501-2000 FT` (13.1%, n=8,509) vs `UNKNOWN` (4.8%, n=30,479); overall average is 6.7%.
+- **`phase_of_flight`** (PR-AUC drop `0.0496`): reported damaging rate is highest for `EN ROUTE` (19.7%, n=2,314) vs `TAXI` (1.7%, n=232); overall average is 6.7%.
+- **`species_group`** (PR-AUC drop `0.0401`): reported damaging rate is highest for `MAMMALS` (9.0%, n=2,652) vs `BIRDS` (6.6%, n=73,331); overall average is 6.7%.
+- **`time_of_day`** (PR-AUC drop `0.0324`): reported damaging rate is highest for `DAWN` (7.4%, n=1,760) vs `UNKNOWN` (5.1%, n=9,594); overall average is 6.7%.
 
 *Important:* Feature importance reflects statistical association in **reported** strikes, not causal proof.
 
 ## 8. Risk Categories & Validation Check
-Cut-offs derived from validation F1 threshold (`High >= 0.6282`, `Medium >= 0.3141`, `Low < 0.3141`):
+Cut-offs derived from validation F1 threshold (`High >= 0.1214`, `Medium >= 0.0607`, `Low < 0.0607`):
 
 | Category | Records | Damaging | Actual Damaging Rate | Avg Predicted Score |
 |---|---:|---:|---:|---:|
-| Low | 28,354 | 398 | 1.40% | 22.37% |
-| Medium | 38,003 | 2,199 | 5.79% | 44.14% |
-| High | 9,666 | 2,482 | 25.68% | 74.94% |
+| Low | 51,000 | 1,472 | 2.89% | 3.62% |
+| Medium | 16,877 | 1,373 | 8.14% | 8.18% |
+| High | 8,146 | 2,234 | 27.42% | 22.79% |
 
 Power BI-ready exports: `reports/risk_by_airport_month.csv` (`7,361` rows) and `reports/monitoring_priorities.csv` (`100` rows). Subgroup breakdown saved in `reports/subgroup_performance.csv`.
 
