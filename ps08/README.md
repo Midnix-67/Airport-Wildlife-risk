@@ -12,6 +12,14 @@ python -m venv venv
 python -m pip install -r requirements.txt
 ```
 
+## Deploy the dashboard
+
+Deploy the Streamlit dashboard separately from the chatbot using the same GitHub repository:
+
+1. In Streamlit Community Cloud, create an app from this repository and the `main` branch.
+2. Set the main file path to `ps08/app.py`. The dashboard dependencies are in `ps08/requirements.txt`.
+3. In the Vercel chatbot project, set its root directory to `ps08/chatbot` and set `VITE_DASHBOARD_URL` to the public Streamlit app URL.
+
 ## Exact run order
 
 ```powershell
