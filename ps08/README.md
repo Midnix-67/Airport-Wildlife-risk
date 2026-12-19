@@ -1,6 +1,6 @@
-# Airport Wildlife Risk — Round 1
+# Airport Wildlife Risk (PS08)
 
-Round 1 cleans reported FAA wildlife strikes, performs exploratory data analysis and creates modelling-ready features. The project does not train a model or build a dashboard.
+Interactive Streamlit dashboard, airport strike map, and leakage-free damage-risk ML model built on top of the Round 1 FAA wildlife strike cleaning and EDA pipeline.
 
 ## Setup
 
@@ -14,59 +14,44 @@ python -m pip install -r requirements.txt
 
 ## Exact run order
 
+When you add new FAA strike data (`*.xlsx` or `strikes.csv`) under `data/raw/` (plus `airports.csv` via `python src/download_airports.py` if needed):
+
 ```powershell
 python src/check_data.py
 python src/make_data_md.py
 python src/prepare_data.py
-python src/build_eda_notebook.py
-python -m jupyter nbconvert --to notebook --execute 01_eda.ipynb --ExecutePreprocessor.timeout=-1 --inplace
+python src/train_model.py
+streamlit run app.py
 ```
 
-The scripts automatically find the FAA Excel export or a `strikes.csv` under `data/raw/`. They do not modify raw data.
+If you are using the already-cleaned CSVs in `data/clean/`:
+
+```powershell
+python src/train_model.py
+streamlit run app.py
+```
 
 ## Data sources
 
-- FAA National Wildlife Strike Database export: `data/raw/NWSD_Search_Export_12192026/NWSD_Search_Export_12192026.xlsx`
-- OurAirports airport reference: `data/raw/airports.csv`
-- Download/report date: 2026-12-19
+- FAA National Wildlife Strike Database export (place under `data/raw/`)
+- OurAirports airport reference: `data/raw/airports.csv` (`src/download_airports.py`)
 
-FAA strike reporting is voluntary. Counts describe reported incidents and should not be interpreted as airport strike rates.
+FAA strike reporting is voluntary. Counts describe reported incidents and should not be interpreted as flight-traffic-normalized airport strike rates.
 
-## Outputs
+## Key files
 
+- `app.py` — Streamlit dashboard (global filters, interactive Plotly airport map, severity/pattern charts, ML risk predictor, dataset explorer)
+- `src/prepare_data.py` — reproducible cleaning & feature engineering pipeline (fixed `species_group` word-boundary classification and `ing_eng*` leakage flagging)
+- `src/train_model.py` — leakage-free damage-risk model trainer (Logistic Regression vs Random Forest, Stratified K-Fold CV)
 - `data/clean/strikes_clean.csv` — cleaned incident records
-- `data/clean/model_features.csv` — modelling table for Round 1 features
-- `data/clean/flagged_rows.csv` — impossible-date or numeric values for review
-- `reports/cleaning_log.csv` — row counts for every cleaning step
-- `reports/column_mapping.csv` — original-to-snake-case column mapping
-- `reports/data_dictionary.md` — field meanings, missingness and leakage flags
-- `reports/data_quality.md` — issues and fixes
-- `reports/limitations.md` — reporting bias and limitations
-- `DATA_CONTEXT.md` — raw schema and missingness profile
-- `01_eda.ipynb` — complete EDA notebook
-
-## Folder structure
-
-```text
-ps08/
-├── data/
-│   ├── raw/
-│   └── clean/
-├── src/
-│   ├── check_data.py
-│   ├── make_data_md.py
-│   ├── prepare_data.py
-│   └── build_eda_notebook.py
-├── reports/
-├── 01_eda.ipynb
-├── DATA_CONTEXT.md
-├── README.md
-└── requirements.txt
-```
+- `data/clean/model_features.csv` — modelling feature table
+- `data/clean/flagged_rows.csv` — flagged impossible values for review
+- `models/risk_model.joblib` & `models/model_metrics.json` — saved ML pipeline and evaluation metrics
+- `reports/` — data dictionary, data quality report, limitations, cleaning log, and column mapping
+- `01_eda.ipynb` — Round 1 exploratory data analysis notebook
 
 ## Main limitations
 
-- The provided FAA extract has 32 records and covers only 2026, so the year is partial.
-- Serious damage events are rare and `damaging` has unknown values.
-- Missing species, weather and other fields limit comparisons.
-- Airport counts are reporting counts, not rates, because aircraft traffic is unavailable.
+- The bundled extract has only 32 records (22 with known `damaging` labels) covering late 2026. The initial model is explicitly marked as a **prototype** until multi-year FAA strike data is added and `prepare_data.py` + `train_model.py` are re-run.
+- Reporting is voluntary and lacks flight-movement denominators, so counts reflect reporting patterns rather than true strike rates.
+- Predictions use pre-strike / at-strike features only and represent historical patterns, not guarantees.

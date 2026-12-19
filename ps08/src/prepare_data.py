@@ -17,7 +17,7 @@ REPORT_DIR = PROJECT_ROOT / "reports"
 UNKNOWN_VALUES = {"", "NAN", "NONE", "NULL", "N/A", "NA", "UNKNOWN", "NOT REPORTED", "UNSPECIFIED"}
 DAMAGE_MAP = {"N": "None", "M": "Minor", "M?": "Maybe minor", "S": "Substantial", "D": "Destroyed"}
 LEAKAGE_KEYWORDS = (
-    "cost", "damage", "effect", "injur", "fatal", "ingested", "str_", "dam_", "repair",
+    "cost", "damage", "effect", "injur", "fatal", "ingested", "ing_eng", "str_", "dam_", "repair",
     "downtime", "aos", "remarks", "comments", "reporter", "remains",
 )
 
@@ -122,16 +122,17 @@ def handle_missing(df: pd.DataFrame) -> tuple[pd.DataFrame, int, int]:
 
 
 def species_group(value: object) -> str:
-    text = re.sub(r"[^A-Z]+", "", str(value).upper())
-    if not text or "UNKNOWN" in text:
+    text = re.sub(r"[^A-Z]+", " ", str(value).upper()).strip()
+    if not text:
         return "Unknown"
-    mammals = ("BAT", "MAMMAL", "DEER", "COYOTE", "FOX", "DOG", "CAT", "RABBIT", "RODENT", "MOOSE")
-    reptiles = ("SNAKE", "TURTLE", "ALLIGATOR", "REPTILE", "LIZARD")
-    if any(word in text for word in mammals):
+    if "UNKNOWN" in text:
+        return "Birds" if "BIRD" in text else "Unknown"
+    words = set(text.split())
+    if words & {"BAT", "BATS", "MAMMAL", "MAMMALS", "DEER", "COYOTE", "FOX", "DOG", "CAT", "RABBIT", "RODENT", "MOOSE"}:
         return "Mammals"
-    if any(word in text for word in reptiles):
+    if words & {"SNAKE", "TURTLE", "ALLIGATOR", "REPTILE", "LIZARD"}:
         return "Reptiles"
-    if any(word in text for word in ("FROG", "TOAD", "AMPHIBIAN")):
+    if words & {"FROG", "TOAD", "AMPHIBIAN"}:
         return "Other"
     return "Birds"
 
