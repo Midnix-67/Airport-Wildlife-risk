@@ -29,10 +29,21 @@ st.set_page_config(
 )
 
 
+DASHBOARD_COLS = {
+    "incident_date", "year", "month", "quarter", "day_of_week", "is_weekend", "season",
+    "time_of_day", "state", "airport_id", "airport", "airport_latitude", "airport_longitude",
+    "species_group", "species", "phase_of_flight", "sky", "precipitation",
+    "height", "height_band", "speed", "speed_band", "num_struck_band",
+    "damage_level_decoded", "damaging",
+}
+
+
 @st.cache_data
-def load_csv(path: Path, mtime: float) -> pd.DataFrame:
+def load_csv(path: Path, mtime: float, restrict_cols: bool = False) -> pd.DataFrame:
     """Load CSV keyed by file mtime so dropping in new FAA data refreshes cache."""
     del mtime
+    if restrict_cols:
+        return pd.read_csv(path, low_memory=False, usecols=lambda c: c in DASHBOARD_COLS)
     return pd.read_csv(path, low_memory=False)
 
 
@@ -41,7 +52,7 @@ def load_datasets() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     features_path = CLEAN_DIR / "model_features.csv"
     flagged_path = CLEAN_DIR / "flagged_rows.csv"
 
-    strikes = load_csv(strikes_path, strikes_path.stat().st_mtime).copy()
+    strikes = load_csv(strikes_path, strikes_path.stat().st_mtime, restrict_cols=True).copy()
     features = load_csv(features_path, features_path.stat().st_mtime).copy()
     flagged = load_csv(flagged_path, flagged_path.stat().st_mtime).copy()
 
@@ -100,22 +111,9 @@ def load_model_bundle(model_path: Path, mtime: float) -> dict | None:
 
 def apply_filters(df: pd.DataFrame) -> pd.DataFrame:
     st.sidebar.header("Dashboard Filters")
-    filtered = df.copy()
-
     valid_dates = df["incident_date"].dropna()
-    if not valid_dates.empty:
-        min_d, max_d = valid_dates.min().date(), valid_dates.max().date()
-        date_range = st.sidebar.date_input(
-            "Date range",
-            value=(min_d, max_d),
-            min_value=min_d,
-            max_value=max_d,
-        )
-        if isinstance(date_range, (tuple, list)) and len(date_range) == 2:
-            start_d, end_d = date_range
-            filtered = filtered[
-                filtered["incident_date"].dt.date.between(start_d, end_d)
-            ]
+    min_d = valid_dates.min().date() if not valid_dates.empty else None
+    max_d = valid_dates.max().date() if not valid_dates.empty else None
 
     filter_specs = [
         ("season", "Season"),
@@ -129,11 +127,36 @@ def apply_filters(df: pd.DataFrame) -> pd.DataFrame:
         ("precipitation", "Precipitation"),
         ("damage_level_decoded", "Damage level"),
     ]
+
+    def reset_filters() -> None:
+        if min_d is not None and max_d is not None:
+            st.session_state["flt_date_range"] = (min_d, max_d)
+        for col, _ in filter_specs:
+            st.session_state[f"flt_{col}"] = []
+        st.session_state["flt_damage_status"] = "All"
+
+    st.sidebar.button("Reset Filters", on_click=reset_filters, width="stretch")
+
+    filtered = df.copy()
+    if min_d is not None and max_d is not None:
+        date_range = st.sidebar.date_input(
+            "Date range",
+            value=(min_d, max_d),
+            min_value=min_d,
+            max_value=max_d,
+            key="flt_date_range",
+        )
+        if isinstance(date_range, (tuple, list)) and len(date_range) == 2:
+            start_d, end_d = date_range
+            filtered = filtered[
+                filtered["incident_date"].dt.date.between(start_d, end_d)
+            ]
+
     for col, label in filter_specs:
         if col not in filtered.columns:
             continue
         options = sorted(df[col].dropna().unique().tolist())
-        selected = st.sidebar.multiselect(label, options=options, default=[])
+        selected = st.sidebar.multiselect(label, options=options, default=[], key=f"flt_{col}")
         if selected:
             filtered = filtered[filtered[col].isin(selected)]
 
@@ -141,6 +164,7 @@ def apply_filters(df: pd.DataFrame) -> pd.DataFrame:
         "Damage status",
         options=["All", "Damaging", "Non-damaging", "Unknown"],
         index=0,
+        key="flt_damage_status",
     )
     if status_choice != "All":
         filtered = filtered[filtered["damage_status"] == status_choice]
@@ -159,6 +183,11 @@ def render_overview_and_map(filtered: pd.DataFrame) -> None:
     damaging_rate = (damaging_cnt / labeled_cnt * 100) if labeled_cnt else 0.0
 
     mapped = filtered.dropna(subset=["airport_latitude", "airport_longitude"])
+    mapped = mapped[
+        mapped["airport_latitude"].between(-90, 90)
+        & mapped["airport_longitude"].between(-180, 180)
+        & ~((mapped["airport_latitude"] == 0) & (mapped["airport_longitude"] == 0))
+    ]
     unmapped_cnt = len(filtered) - len(mapped)
     unique_airports = filtered["airport_id"].nunique() if "airport_id" in filtered else 0
     top_species = (
@@ -235,18 +264,20 @@ def render_overview_and_map(filtered: pd.DataFrame) -> None:
 
     c1, c2 = st.columns(2)
     with c1:
-        st.subheader("Strikes Over Time")
-        daily = (
-            filtered.dropna(subset=["incident_date"])
-            .assign(week=lambda d: d["incident_date"].dt.to_period("W").dt.start_time)
-            .groupby(["week", "damage_status"], as_index=False)
+        dated = filtered.dropna(subset=["incident_date"])
+        span_days = int((dated["incident_date"].max() - dated["incident_date"].min()).days) if not dated.empty else 0
+        freq, bucket_label = ("M", "Month") if span_days > 180 else ("W", "Week")
+        st.subheader(f"Strikes Over Time ({bucket_label}ly)")
+        grouped_time = (
+            dated.assign(period=lambda d: d["incident_date"].dt.to_period(freq).dt.start_time)
+            .groupby(["period", "damage_status"], as_index=False)
             .size()
             .rename(columns={"size": "strikes"})
         )
-        if not daily.empty:
+        if not grouped_time.empty:
             fig_time = px.bar(
-                daily,
-                x="week",
+                grouped_time,
+                x="period",
                 y="strikes",
                 color="damage_status",
                 color_discrete_map={
@@ -254,7 +285,7 @@ def render_overview_and_map(filtered: pd.DataFrame) -> None:
                     "Non-damaging": "#2ca02c",
                     "Unknown": "#7f7f7f",
                 },
-                labels={"week": "Week", "strikes": "Reported strikes", "damage_status": "Status"},
+                labels={"period": bucket_label, "strikes": "Reported strikes", "damage_status": "Status"},
                 height=340,
             )
             fig_time.update_layout(margin=dict(l=10, r=10, t=10, b=10))
@@ -279,6 +310,25 @@ def render_overview_and_map(filtered: pd.DataFrame) -> None:
         )
         fig_air.update_layout(margin=dict(l=10, r=10, t=10, b=10))
         st.plotly_chart(fig_air, width="stretch")
+
+    st.subheader("Airport Risk Summary")
+    summary = (
+        filtered.groupby(["airport_id", "airport", "state"], as_index=False)
+        .agg(
+            strikes=("incident_date", "count"),
+            labeled=("damaging_num", "count"),
+            damaging=("damaging_num", "sum"),
+            top_species=("species", lambda s: s.mode().iloc[0] if not s.empty else "UNKNOWN"),
+        )
+        .sort_values(["strikes", "damaging"], ascending=False)
+    )
+    summary["damaging_rate_pct"] = (
+        (summary["damaging"] / summary["labeled"] * 100)
+        .where(summary["labeled"] > 0)
+        .round(1)
+    )
+    summary["damaging"] = summary["damaging"].astype(int)
+    st.dataframe(summary, width="stretch", hide_index=True)
 
 
 def render_rate_chart(df: pd.DataFrame, group_col: str, title: str) -> None:
@@ -370,7 +420,13 @@ def render_patterns(filtered: pd.DataFrame) -> None:
         if h_df.empty:
             st.info("No height measurements in filtered rows.")
         else:
-            fig_h = px.box(h_df, x="damage_status", y="height", points="all", height=320)
+            fig_h = px.box(
+                h_df,
+                x="damage_status",
+                y="height",
+                points="all" if len(h_df) <= 1500 else "outliers",
+                height=320,
+            )
             fig_h.update_layout(margin=dict(l=10, r=10, t=10, b=10))
             st.plotly_chart(fig_h, width="stretch")
 
@@ -380,7 +436,13 @@ def render_patterns(filtered: pd.DataFrame) -> None:
         if s_df.empty:
             st.info("No speed measurements in filtered rows.")
         else:
-            fig_s = px.box(s_df, x="damage_status", y="speed", points="all", height=320)
+            fig_s = px.box(
+                s_df,
+                x="damage_status",
+                y="speed",
+                points="all" if len(s_df) <= 1500 else "outliers",
+                height=320,
+            )
             fig_s.update_layout(margin=dict(l=10, r=10, t=10, b=10))
             st.plotly_chart(fig_s, width="stretch")
 
@@ -418,13 +480,21 @@ def render_predictor() -> None:
             "Add multi-year FAA strike data and re-run `src/prepare_data.py` + `src/train_model.py` for reliable predictions."
         )
 
-    m1, m2, m3, m4 = st.columns(4)
+    m1, m2, m3, m4, m5 = st.columns(5)
     best = meta["selected_model"]
     bm = meta["model_comparison"][best]
+    split_label = meta.get("split_strategy", f"stratified_kfold_{meta.get('cv_folds', 0)}")
     m1.metric("Selected Model", best)
-    m2.metric(f"CV ROC-AUC ({meta['cv_folds']}-fold)", f"{bm['roc_auc']:.3f}")
-    m3.metric("CV F1 Score", f"{bm['f1']:.3f}")
-    m4.metric("Labeled Rows Used", f"{meta['total_labeled_rows']:,}")
+    m2.metric("PR-AUC", f"{bm.get('pr_auc', 0.0):.3f}")
+    m3.metric("ROC-AUC", f"{bm['roc_auc']:.3f}")
+    m4.metric("Brier Score", f"{bm.get('brier_score', 0.0):.3f}")
+    m5.metric("Labeled Rows", f"{meta['total_labeled_rows']:,}")
+    lv = meta.get("library_versions", {})
+    xgb_note = f" · XGBoost `{lv['xgboost']}` (best iter: `{meta.get('xgb_best_iteration')}`)" if "xgboost" in lv else ""
+    st.caption(
+        f"Evaluation split: `{split_label}` · Train range: `{meta.get('train_date_range')}` · "
+        f"Versions: Python `{lv.get('python', '?')}`, sklearn `{lv.get('scikit_learn', '?')}`{xgb_note}"
+    )
 
     st.subheader("Interactive Damage-Risk Estimator")
     st.caption("Uses pre-strike / at-strike inputs only (no post-strike leakage fields).")
@@ -449,6 +519,7 @@ def render_predictor() -> None:
         state = pick(c1, "state", "State")
         airport_id = pick(c2, "airport_id", "Airport ID")
         phase = pick(c2, "phase_of_flight", "Phase of flight")
+        time_of_day = pick(c2, "time_of_day", "Time of day") if "time_of_day" in meta.get("categorical_features", []) else "UNKNOWN"
         sky = pick(c2, "sky", "Sky condition")
         precip = pick(c2, "precipitation", "Precipitation")
         species_grp = pick(c3, "species_group", "Species group")
@@ -465,6 +536,7 @@ def render_predictor() -> None:
             "is_weekend": is_weekend,
             "season": season,
             "day_of_week": day_of_week,
+            "time_of_day": time_of_day,
             "state": state,
             "airport_id": airport_id,
             "phase_of_flight": phase,
@@ -519,7 +591,12 @@ def render_predictor() -> None:
             st.plotly_chart(fig_fi, width="stretch")
 
 
-def render_datasets(filtered: pd.DataFrame, features: pd.DataFrame, flagged: pd.DataFrame) -> None:
+def render_datasets(
+    strikes_full: pd.DataFrame,
+    filtered: pd.DataFrame,
+    features: pd.DataFrame,
+    flagged: pd.DataFrame,
+) -> None:
     choice = st.radio(
         "Dataset view",
         options=["strikes_clean.csv (filtered)", "model_features.csv (filtered)", "flagged_rows.csv"],
@@ -528,7 +605,11 @@ def render_datasets(filtered: pd.DataFrame, features: pd.DataFrame, flagged: pd.
     if choice.startswith("strikes_clean"):
         table = filtered.drop(columns=["airport_label", "damage_status", "damaging_num"], errors="ignore")
     elif choice.startswith("model_features"):
-        table = features.loc[features.index.intersection(filtered.index)]
+        if len(features) == len(strikes_full):
+            table = features.loc[features.index.intersection(filtered.index)]
+        else:
+            st.caption("Showing full `model_features.csv` because its row count differs from `strikes_clean.csv`.")
+            table = features
     else:
         table = flagged
 
@@ -540,13 +621,25 @@ def render_datasets(filtered: pd.DataFrame, features: pd.DataFrame, flagged: pd.
         table = table[mask]
 
     st.caption(f"{len(table):,} rows × {table.shape[1]} columns")
-    st.dataframe(table, width="stretch", height=420)
+    if len(table) > 5000:
+        st.caption("Showing first 5,000 rows for fast rendering; use the download button below for the full filtered table.")
+        st.dataframe(table.head(5000), width="stretch", height=420)
+    else:
+        st.dataframe(table, width="stretch", height=420)
     st.download_button(
         "Download shown table as CSV",
         data=table.to_csv(index=False).encode("utf-8"),
         file_name=choice.split(" ")[0],
         mime="text/csv",
     )
+
+    with st.expander("Data Limitations & Reporting Bias"):
+        st.markdown(
+            "- **Voluntary reporting:** FAA strike reports undercount real wildlife strikes.\n"
+            "- **No traffic denominator:** Counts reflect reported strikes, not flight-normalized risk rates.\n"
+            "- **Missing fields & partial years:** Many records lack height, speed, weather, or damage labels.\n"
+            "- **Class imbalance:** Damaging strikes are a minority; use PR-AUC, recall, and calibration rather than raw accuracy."
+        )
 
 
 def main() -> None:
@@ -581,7 +674,7 @@ def main() -> None:
         render_predictor()
 
     with tab_data:
-        render_datasets(filtered, features, flagged)
+        render_datasets(strikes, filtered, features, flagged)
 
 
 if __name__ == "__main__":

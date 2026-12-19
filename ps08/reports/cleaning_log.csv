@@ -1,6 +1,7 @@
 step,rows_before,rows_after,rows_removed,detail
-standardise_columns,32,32,0,Converted original column names to snake_case
-clean_text,32,32,0,Trimmed text and standardized common placeholders
-fix_types,32,32,0,Parsed incident dates; 0 date values failed or were missing
-remove_duplicates,32,32,0,Removed 0 exact duplicates; repeated IDs found: 0
-handle_missing,32,32,0,Dropped 0 missing-date rows and 0 missing-airport rows; unknown categorical gaps standardized
+standardise_columns,363485,363485,0,Converted original column names to snake_case
+clean_text,363485,363485,0,Trimmed text and standardized common placeholders
+fix_types,363485,363485,0,Parsed incident dates; 0 date values failed or were missing
+remove_duplicates,363485,363485,0,Removed 0 exact duplicates; repeated IDs found: 8
+handle_missing,363485,363484,1,Dropped 0 missing-date rows and 1 missing-airport rows; unknown categorical gaps standardized
+filter_years,363484,128276,235208,"Filtered incident years to [2019, 2025]"

@@ -1,6 +1,6 @@
 # Airport Wildlife Risk (PS08)
 
-Interactive Streamlit dashboard, airport strike map, and leakage-free damage-risk ML model built on top of the Round 1 FAA wildlife strike cleaning and EDA pipeline.
+Local, end-to-end FAA wildlife strike intelligence system: cleaning pipeline, interactive Streamlit dashboard with airport map & filters, and a leakage-free **XGBoost** damage-risk model trained on 2019–2025 FAA strike records.
 
 ## Setup
 
@@ -14,44 +14,35 @@ python -m pip install -r requirements.txt
 
 ## Exact run order
 
-When you add new FAA strike data (`*.xlsx` or `strikes.csv`) under `data/raw/` (plus `airports.csv` via `python src/download_airports.py` if needed):
-
 ```powershell
-python src/check_data.py
-python src/make_data_md.py
-python src/prepare_data.py
+python src/prepare_data.py --strikes data/raw/strikes.csv --min-year 2019 --max-year 2025
 python src/train_model.py
 streamlit run app.py
 ```
 
-If you are using the already-cleaned CSVs in `data/clean/`:
+## How the local ML pipeline works
 
-```powershell
-python src/train_model.py
-streamlit run app.py
-```
-
-## Data sources
-
-- FAA National Wildlife Strike Database export (place under `data/raw/`)
-- OurAirports airport reference: `data/raw/airports.csv` (`src/download_airports.py`)
-
-FAA strike reporting is voluntary. Counts describe reported incidents and should not be interpreted as flight-traffic-normalized airport strike rates.
+- **Primary model (`src/train_model.py`):** **XGBoost (`XGBClassifier`)** with `tree_method="hist"`, `eval_metric="aucpr"`, `scale_pos_weight` for imbalanced damaging strikes (~6.7%), and early stopping on the 80/20 time-based holdout split.
+- **Benchmarks compared:** Logistic Regression, Random Forest, and Hist Gradient Boosting.
+- **Saved artifacts (`models/`):**
+  - `risk_model.joblib` — self-contained sklearn pipeline (preprocessing + XGBoost) loaded by `app.py`
+  - `xgb_model.json` — portable native XGBoost booster JSON (e.g. for sharing or Hugging Face Hub upload later)
+  - `model_metrics.json` — PR-AUC, ROC-AUC, Brier score, F1, precision, recall, confusion matrix, feature schema, date ranges, `scale_pos_weight`, `xgb_best_iteration`, and library versions
+- **Safety:** Excludes all post-strike leakage fields and full-dataset airport counts from ML features, and runs an automatic load + `predict_proba` smoke test after saving.
+- **Dashboard sync:** `app.py` reads CSVs and model artifacts keyed by file `mtime`, so re-running `prepare_data.py` + `train_model.py` refreshes the app automatically.
 
 ## Key files
 
-- `app.py` — Streamlit dashboard (global filters, interactive Plotly airport map, severity/pattern charts, ML risk predictor, dataset explorer)
-- `src/prepare_data.py` — reproducible cleaning & feature engineering pipeline (fixed `species_group` word-boundary classification and `ing_eng*` leakage flagging)
-- `src/train_model.py` — leakage-free damage-risk model trainer (Logistic Regression vs Random Forest, Stratified K-Fold CV)
-- `data/clean/strikes_clean.csv` — cleaned incident records
-- `data/clean/model_features.csv` — modelling feature table
-- `data/clean/flagged_rows.csv` — flagged impossible values for review
-- `models/risk_model.joblib` & `models/model_metrics.json` — saved ML pipeline and evaluation metrics
-- `reports/` — data dictionary, data quality report, limitations, cleaning log, and column mapping
+- `app.py` — Streamlit dashboard (global sidebar filters + Reset Filters, Plotly airport map, adaptive weekly/monthly trend, Airport Risk Summary table, severity/pattern charts, Risk Predictor tab, searchable dataset explorer + CSV download)
+- `src/prepare_data.py` — reproducible cleaning & feature engineering pipeline (`LATITUDE`/`LONGITUDE` support, FAA `TIME_OF_DAY` preservation, `NUM_STRUCK` range parsing, fixed `species_group`, `ing_eng*` leakage flag)
+- `src/train_model.py` — local leakage-free XGBoost trainer with benchmark comparisons and contract smoke test
+- `data/clean/` — `strikes_clean.csv`, `model_features.csv`, `flagged_rows.csv`
+- `models/` — `risk_model.joblib`, `xgb_model.json`, `model_metrics.json`
+- `reports/` — data dictionary, data quality report, limitations, cleaning log, column mapping
 - `01_eda.ipynb` — Round 1 exploratory data analysis notebook
 
 ## Main limitations
 
-- The bundled extract has only 32 records (22 with known `damaging` labels) covering late 2026. The initial model is explicitly marked as a **prototype** until multi-year FAA strike data is added and `prepare_data.py` + `train_model.py` are re-run.
-- Reporting is voluntary and lacks flight-movement denominators, so counts reflect reporting patterns rather than true strike rates.
-- Predictions use pre-strike / at-strike features only and represent historical patterns, not guarantees.
+- FAA reporting is voluntary and lacks flight-movement denominators; counts reflect reported incidents, not true per-flight strike rates.
+- Many records have missing species, height, speed, weather, or damage labels.
+- Predictions describe patterns in historical reported data, not guarantees.

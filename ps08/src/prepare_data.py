@@ -84,9 +84,16 @@ def fix_types(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
         df["incident_date"] = parsed
         if date_column != "incident_date":
             df = df.drop(columns=[date_column])
-    for column in ("height", "speed", "distance", "num_struck", "num_seen", "nr_injuries", "nr_fatalities", "cost_repairs", "cost_other"):
+    for column in ("height", "speed", "distance", "num_struck", "num_seen", "nr_injuries", "nr_fatalities", "cost_repairs", "cost_other", "latitude", "longitude", "airport_latitude", "airport_longitude"):
         if column in df.columns:
+            if column == "num_struck":
+                df["num_struck_raw"] = df[column].astype("string").str.strip().str.upper()
             df[column] = pd.to_numeric(df[column], errors="coerce")
+    # Preserve FAA coordinates when the export uses LATITUDE / LONGITUDE.
+    if "latitude" in df.columns and "airport_latitude" not in df.columns:
+        df["airport_latitude"] = df["latitude"]
+    if "longitude" in df.columns and "airport_longitude" not in df.columns:
+        df["airport_longitude"] = df["longitude"]
     return df, date_count
 
 
@@ -94,8 +101,9 @@ def remove_duplicates(df: pd.DataFrame) -> tuple[pd.DataFrame, int, int]:
     exact = int(df.duplicated().sum())
     df = df.drop_duplicates()
     repeated_ids = 0
-    if "indx_nr" in df.columns:
-        repeated_ids = int(df["indx_nr"].duplicated().sum())
+    id_col = next((c for c in ("indx_nr", "index_nr") if c in df.columns), None)
+    if id_col is not None:
+        repeated_ids = int(df[id_col].duplicated().sum())
     return df, exact, repeated_ids
 
 
@@ -168,13 +176,24 @@ def speed_band(value: object) -> str:
 def count_band(value: object) -> str:
     if pd.isna(value):
         return "Unknown"
-    value = float(value)
-    if value <= 1:
+    text = str(value).strip().upper()
+    if not text or text == "UNKNOWN":
+        return "Unknown"
+    # Preserve FAA range strings such as "2-10", "11-100", "MORE THAN 100".
+    if "MORE THAN" in text or "100" in text:
+        return "11+"
+    if "11" in text and "-" in text:
+        return "11+"
+    if "2-10" in text:
+        return "2-10"
+    try:
+        num = float(text)
+    except ValueError:
+        return "Unknown"
+    if num <= 1:
         return "1"
-    if value <= 5:
-        return "2-5"
-    if value <= 10:
-        return "6-10"
+    if num <= 10:
+        return "2-10"
     return "11+"
 
 
@@ -209,13 +228,17 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     if "time" in df:
         time_text = df["time"].astype("string").str.extract(r"(?<!\d)(\d{1,2})[:.]?\d{0,2}", expand=False)
         df["hour"] = pd.to_numeric(time_text, errors="coerce").clip(lower=0, upper=23)
-        df["time_of_day"] = df["hour"].map(
-            lambda hour: "Unknown" if pd.isna(hour)
-            else "Night" if hour < 6 or hour >= 21
-            else "Morning" if hour < 12
-            else "Afternoon" if hour < 17
-            else "Evening"
+        bucket = df["hour"].map(
+            lambda hour: "UNKNOWN" if pd.isna(hour)
+            else "NIGHT" if hour < 6 or hour >= 21
+            else "DAY" if hour < 17
+            else "DUSK"
         )
+        if "time_of_day" in df.columns:
+            existing = df["time_of_day"].astype("string").str.strip().str.upper().fillna("UNKNOWN")
+            df["time_of_day"] = existing.where(existing.ne("UNKNOWN"), bucket)
+        else:
+            df["time_of_day"] = bucket
 
     airport_key = "airport_id" if "airport_id" in df else "airport"
     if airport_key in df:
@@ -232,7 +255,9 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
         df["height_band"] = df["height"].map(height_band)
     if "speed" in df:
         df["speed_band"] = df["speed"].map(speed_band)
-    if "num_struck" in df:
+    if "num_struck_raw" in df:
+        df["num_struck_band"] = df["num_struck_raw"].map(count_band)
+    elif "num_struck" in df:
         df["num_struck_band"] = df["num_struck"].map(count_band)
     if "phase_of_flight" in df:
         df["phase_of_flight"] = df["phase_of_flight"].astype("string").fillna("UNKNOWN")
@@ -263,8 +288,16 @@ def join_airports(df: pd.DataFrame, airports_path: Path) -> tuple[pd.DataFrame, 
         how="left",
     )
     df["airport_ourairports_name"] = joined["name"].to_numpy()
-    df["airport_latitude"] = pd.to_numeric(joined["latitude_deg"], errors="coerce").to_numpy()
-    df["airport_longitude"] = pd.to_numeric(joined["longitude_deg"], errors="coerce").to_numpy()
+    oa_lat = pd.to_numeric(joined["latitude_deg"], errors="coerce").to_numpy()
+    oa_lon = pd.to_numeric(joined["longitude_deg"], errors="coerce").to_numpy()
+    if "airport_latitude" in df.columns:
+        df["airport_latitude"] = pd.to_numeric(df["airport_latitude"], errors="coerce").fillna(pd.Series(oa_lat, index=df.index))
+    else:
+        df["airport_latitude"] = oa_lat
+    if "airport_longitude" in df.columns:
+        df["airport_longitude"] = pd.to_numeric(df["airport_longitude"], errors="coerce").fillna(pd.Series(oa_lon, index=df.index))
+    else:
+        df["airport_longitude"] = oa_lon
     df["airport_country"] = joined["iso_country"].to_numpy()
     match_rate = float(joined["name"].notna().mean())
     return df, match_rate
@@ -328,7 +361,7 @@ def save_outputs(
 
     model_columns = [
         "incident_date", "year", "month", "quarter", "day_of_week", "is_weekend", "season",
-        "state", "airport_id", "airport", "airport_strike_count", "phase_of_flight",
+        "time_of_day", "state", "airport_id", "airport", "airport_strike_count", "phase_of_flight",
         "sky", "precipitation", "height", "height_band", "speed", "speed_band",
         "species", "species_group", "num_struck", "num_struck_band", "damaging",
     ]
@@ -408,6 +441,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--strikes", type=Path, default=find_raw_export())
     parser.add_argument("--airports", type=Path, default=RAW_DIR / "airports.csv")
+    parser.add_argument("--min-year", type=int, default=None)
+    parser.add_argument("--max-year", type=int, default=None)
     args = parser.parse_args()
 
     raw = load_raw(args.strikes)
@@ -429,6 +464,16 @@ def main() -> None:
     before = len(df)
     df, date_dropped, airport_dropped = handle_missing(df)
     log("handle_missing", before, len(df), f"Dropped {date_dropped} missing-date rows and {airport_dropped} missing-airport rows; unknown categorical gaps standardized")
+    if args.min_year is not None or args.max_year is not None:
+        before_yr = len(df)
+        years = df["incident_date"].dt.year
+        if args.min_year is not None:
+            df = df[years >= args.min_year]
+            years = df["incident_date"].dt.year
+        if args.max_year is not None:
+            df = df[years <= args.max_year]
+        df = df.copy()
+        log("filter_years", before_yr, len(df), f"Filtered incident years to [{args.min_year}, {args.max_year}]")
     df = add_features(df)
     df, flagged = validate_ranges(df)
     df, match_rate = join_airports(df, args.airports)

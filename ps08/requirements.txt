@@ -5,6 +5,7 @@ seaborn
 plotly
 streamlit
 scikit-learn
+xgboost
 joblib
 jupyter
 openpyxl
