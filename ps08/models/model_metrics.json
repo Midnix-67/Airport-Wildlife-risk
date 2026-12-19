@@ -1,0 +1,115 @@
+{
+  "trained_at_utc": "2026-12-19T18:10:40+00:00",
+  "selected_model": "Random Forest",
+  "cv_folds": 5,
+  "total_labeled_rows": 22,
+  "class_balance": {
+    "non_damaging": 16,
+    "damaging": 6
+  },
+  "numeric_features": [
+    "month",
+    "quarter",
+    "is_weekend"
+  ],
+  "categorical_features": [
+    "season",
+    "day_of_week",
+    "state",
+    "airport_id",
+    "phase_of_flight",
+    "sky",
+    "precipitation",
+    "height_band",
+    "speed_band",
+    "species_group",
+    "num_struck_band"
+  ],
+  "model_comparison": {
+    "Logistic Regression": {
+      "accuracy": 0.682,
+      "precision": 0.333,
+      "recall": 0.167,
+      "f1": 0.222,
+      "roc_auc": 0.604,
+      "confusion_matrix": [
+        [
+          14,
+          2
+        ],
+        [
+          5,
+          1
+        ]
+      ]
+    },
+    "Random Forest": {
+      "accuracy": 0.636,
+      "precision": 0.25,
+      "recall": 0.167,
+      "f1": 0.2,
+      "roc_auc": 0.646,
+      "confusion_matrix": [
+        [
+          13,
+          3
+        ],
+        [
+          5,
+          1
+        ]
+      ]
+    }
+  },
+  "top_features": [
+    {
+      "feature": "speed_band_UNKNOWN",
+      "importance": 0.0491
+    },
+    {
+      "feature": "month",
+      "importance": 0.0452
+    },
+    {
+      "feature": "height_band_501-2000 FT",
+      "importance": 0.041
+    },
+    {
+      "feature": "state_HI",
+      "importance": 0.0391
+    },
+    {
+      "feature": "season_WINTER",
+      "importance": 0.039
+    },
+    {
+      "feature": "state_AK",
+      "importance": 0.0377
+    },
+    {
+      "feature": "airport_id_ZZZZ",
+      "importance": 0.0375
+    },
+    {
+      "feature": "season_AUTUMN",
+      "importance": 0.0306
+    },
+    {
+      "feature": "is_weekend",
+      "importance": 0.0264
+    },
+    {
+      "feature": "state_UNKNOWN",
+      "importance": 0.0261
+    },
+    {
+      "feature": "airport_id_PHOG",
+      "importance": 0.026
+    },
+    {
+      "feature": "speed_band_101-200 KT",
+      "importance": 0.0256
+    }
+  ],
+  "is_prototype": true
+}
