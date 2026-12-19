@@ -8,7 +8,11 @@ import {
 } from '@hugeicons/core-free-icons';
 import GradientASCII from './components/GradientASCII.jsx';
 import PromptBar from './components/PromptBar.jsx';
+import { answerFromKnowledge, loadStaticKnowledge } from './localResponder.js';
 import './App.css';
+
+const RAW_DASHBOARD_URL = import.meta.env.VITE_DASHBOARD_URL || 'http://localhost:8501';
+const DASHBOARD_URL = /^https?:\/\//i.test(RAW_DASHBOARD_URL) ? RAW_DASHBOARD_URL : 'http://localhost:8501';
 
 const SOURCES = [
   { key: 'dataset', name: 'Dataset Stats', description: '128k cleaned FAA records', icon: ChartLineData01Icon },
@@ -102,11 +106,18 @@ export default function App() {
 
   useEffect(() => {
     fetch('/api/summary')
-      .then(r => (r.ok ? r.json() : null))
-      .then(data => {
-        if (data) setSummary(data);
+      .then(r => {
+        const ct = r.headers.get('content-type') || '';
+        return r.ok && ct.includes('application/json') ? r.json() : Promise.reject(new Error('no api'));
       })
-      .catch(() => {});
+      .then(data => {
+        if (data?.total_records) setSummary(data);
+      })
+      .catch(() => {
+        loadStaticKnowledge()
+          .then(kb => setSummary(kb.summary))
+          .catch(() => {});
+      });
   }, []);
 
   useEffect(() => {
@@ -132,6 +143,8 @@ export default function App() {
         signal: controller.signal
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) throw new Error('Non-JSON response');
       const data = await res.json();
       setMessages(prev => [
         ...prev,
@@ -145,25 +158,43 @@ export default function App() {
       ]);
     } catch (err) {
       if (err.name === 'AbortError') return;
-      setMessages(prev => [
-        ...prev,
-        {
-          id: `${Date.now()}-e`,
-          role: 'assistant',
-          text: 'Could not reach the local PS08 Chat API (`http://127.0.0.1:8765`). Make sure `ps08/src/chat_api.py` is running.',
-          error: true,
-          sources: [],
-          tables: []
-        }
-      ]);
+      try {
+        // Fallback to static snapshot when hosted on Vercel without Python backend.
+        const kb = await loadStaticKnowledge();
+        const data = answerFromKnowledge(kb, clean, effort);
+        setMessages(prev => [
+          ...prev,
+          {
+            id: `${Date.now()}-s`,
+            role: 'assistant',
+            text: data.reply,
+            sources: data.sources ?? [],
+            tables: data.tables ?? []
+          }
+        ]);
+      } catch {
+        setMessages(prev => [
+          ...prev,
+          {
+            id: `${Date.now()}-e`,
+            role: 'assistant',
+            text: 'Could not reach the PS08 Chat API or static knowledge snapshot.',
+            error: true,
+            sources: [],
+            tables: []
+          }
+        ]);
+      }
     } finally {
       controllerRef.current = null;
       setBusy(false);
     }
   };
 
+  const isEmpty = messages.length === 0;
+
   return (
-    <div className="app-shell">
+    <div className={`app-shell${isEmpty ? ' app-shell--empty' : ''}`}>
       <div className="app-bg" aria-hidden="true">
         <GradientASCII
           colors={['#1e3fd8', '#f6f8ff', '#a5d8ff', '#38bdf8']}
@@ -184,7 +215,7 @@ export default function App() {
           ) : null}
         </div>
         <div className="app-actions">
-          <a className="app-btn" href="http://localhost:8501" target="_blank" rel="noopener noreferrer">
+          <a className="app-btn" href={DASHBOARD_URL} target="_blank" rel="noopener noreferrer">
             Dashboard
           </a>
           <button
@@ -205,12 +236,23 @@ export default function App() {
           {messages.length === 0 ? (
             <section className="welcome" aria-label="Quick start">
               <h2>Airport Wildlife Risk Intelligence</h2>
-              <div className="starter-grid">
-                {STARTERS.map(q => (
-                  <button key={q} type="button" className="starter-chip" onClick={() => sendMessage(q)}>
-                    {q}
-                  </button>
-                ))}
+              <div className="starter-marquee" aria-label="Suggested prompts">
+                <div className="starter-track">
+                  <div className="starter-set">
+                    {STARTERS.map(q => (
+                      <button key={q} type="button" className="starter-chip" onClick={() => sendMessage(q)}>
+                        {q}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="starter-set starter-set--dup" aria-hidden="true">
+                    {STARTERS.map(q => (
+                      <button key={`dup-${q}`} type="button" className="starter-chip" tabIndex={-1} onClick={() => sendMessage(q)}>
+                        {q}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             </section>
           ) : (
