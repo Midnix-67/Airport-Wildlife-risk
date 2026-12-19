@@ -1,0 +1,6 @@
+step,rows_before,rows_after,rows_removed,detail
+standardise_columns,32,32,0,Converted original column names to snake_case
+clean_text,32,32,0,Trimmed text and standardized common placeholders
+fix_types,32,32,0,Parsed incident dates; 0 date values failed or were missing
+remove_duplicates,32,32,0,Removed 0 exact duplicates; repeated IDs found: 0
+handle_missing,32,32,0,Dropped 0 missing-date rows and 0 missing-airport rows; unknown categorical gaps standardized
