@@ -1,0 +1,249 @@
+{
+  "task_id": "conversation-c7ea5e5eee47580b8139354a",
+  "session_key": "conversation-c7ea5e5eee47580b8139354a",
+  "contract": "./contract.json",
+  "phase": "recon",
+  "completed_criteria": [],
+  "pending_criteria": [],
+  "files_touched": [
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\=",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\HTTP",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\.gitignore",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\.gitignore",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\index.html",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\package.json",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\src\\App.css",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\src\\App.jsx",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\src\\components\\GradientASCII.css",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\src\\components\\GradientASCII.jsx",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\src\\components\\PromptBar.css",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\src\\components\\PromptBar.jsx",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\src\\index.css",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\src\\main.jsx",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\vite.config.js",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\src\\chat_api.py",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\script>'",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\script>alert(1)<\\script>'}).encode())).read())",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\script>alert(1)<\\script>'}).encode()).read())"
+  ],
+  "known_failures": [],
+  "read_files": [
+    "C:\\Users\\uchih\\.gemini\\config\\plugins\\modern-web-guidance-plugin\\skills\\modern-web-guidance\\SKILL.md",
+    "C:\\Users\\uchih\\AppData\\Local\\Temp\\mwg-guide-11880-1797714543869.md",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\.gitignore",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\index.html",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\src\\App.css",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\src\\components\\GradientASCII.jsx",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\src\\components\\PromptBar.css",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\chatbot\\src\\index.css",
+    "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk\\ps08\\src\\chat_api.py"
+  ],
+  "background_tasks": [],
+  "impact_graph": {
+    "=": {
+      "callers": [],
+      "tests": [],
+      "config": [],
+      "importers": [],
+      "symbols": [],
+      "co_changed": []
+    },
+    "HTTP": {
+      "callers": [],
+      "tests": [],
+      "config": [],
+      "importers": [],
+      "symbols": [],
+      "co_changed": []
+    },
+    "ps08/.gitignore": {
+      "callers": [],
+      "tests": [],
+      "config": [],
+      "importers": [],
+      "symbols": [],
+      "co_changed": []
+    },
+    "ps08/chatbot/.gitignore": {
+      "callers": [],
+      "tests": [],
+      "config": [],
+      "importers": [],
+      "symbols": [],
+      "co_changed": []
+    },
+    "ps08/chatbot/index.html": {
+      "callers": [],
+      "tests": [],
+      "config": [],
+      "importers": [],
+      "symbols": [],
+      "co_changed": []
+    },
+    "ps08/chatbot/package.json": {
+      "callers": [],
+      "tests": [],
+      "config": [],
+      "importers": [],
+      "symbols": [],
+      "co_changed": []
+    },
+    "ps08/chatbot/src/App.css": {
+      "callers": [],
+      "tests": [],
+      "config": [],
+      "importers": [],
+      "symbols": [],
+      "co_changed": []
+    },
+    "ps08/chatbot/src/App.jsx": {
+      "callers": [
+        "ps08/chatbot/src/main.jsx"
+      ],
+      "tests": [],
+      "config": [
+        "ps08/chatbot/package.json"
+      ],
+      "importers": [
+        "ps08/chatbot/src/main.jsx"
+      ],
+      "symbols": [
+        "renderInline",
+        "MessageBody"
+      ],
+      "co_changed": []
+    },
+    "ps08/chatbot/src/components/GradientASCII.css": {
+      "callers": [],
+      "tests": [],
+      "config": [],
+      "importers": [],
+      "symbols": [],
+      "co_changed": []
+    },
+    "ps08/chatbot/src/components/GradientASCII.jsx": {
+      "callers": [
+        "ps08/chatbot/src/App.jsx"
+      ],
+      "tests": [],
+      "config": [
+        "ps08/chatbot/package.json"
+      ],
+      "importers": [
+        "ps08/chatbot/src/App.jsx"
+      ],
+      "symbols": [
+        "wake"
+      ],
+      "co_changed": []
+    },
+    "ps08/chatbot/src/components/PromptBar.css": {
+      "callers": [],
+      "tests": [],
+      "config": [],
+      "importers": [],
+      "symbols": [],
+      "co_changed": []
+    },
+    "ps08/chatbot/src/components/PromptBar.jsx": {
+      "callers": [
+        "ps08/chatbot/src/App.jsx"
+      ],
+      "tests": [],
+      "config": [
+        "ps08/chatbot/package.json"
+      ],
+      "importers": [
+        "ps08/chatbot/src/App.jsx"
+      ],
+      "symbols": [
+        "SendGlyph"
+      ],
+      "co_changed": []
+    },
+    "ps08/chatbot/src/index.css": {
+      "callers": [],
+      "tests": [],
+      "config": [],
+      "importers": [],
+      "symbols": [],
+      "co_changed": []
+    },
+    "ps08/chatbot/src/main.jsx": {
+      "callers": [],
+      "tests": [],
+      "config": [
+        "ps08/chatbot/package.json"
+      ],
+      "importers": [],
+      "symbols": [],
+      "co_changed": []
+    },
+    "ps08/chatbot/vite.config.js": {
+      "callers": [],
+      "tests": [],
+      "config": [
+        "ps08/chatbot/package.json"
+      ],
+      "importers": [],
+      "symbols": [],
+      "co_changed": []
+    },
+    "ps08/src/chat_api.py": {
+      "callers": [
+        "ps08/app.py",
+        "ps08/chatbot/src/App.jsx",
+        "ps08/chatbot/src/components/GradientASCII.jsx",
+        "ps08/src/build_eda_notebook.py",
+        "ps08/src/check_data.py",
+        "ps08/src/download_airports.py",
+        "ps08/src/make_data_md.py",
+        "ps08/src/predict_risk.py",
+        "ps08/src/prepare_data.py",
+        "ps08/src/train_model.py"
+      ],
+      "tests": [],
+      "config": [],
+      "importers": [],
+      "symbols": [
+        "KnowledgeBase",
+        "__init__",
+        "reload",
+        "maybe_reload",
+        "summary",
+        "_extract_airport",
+        "_extract_month",
+        "_extract_choice",
+        "_depth",
+        "_fmt_table",
+        "_answer_summary",
+        "_answer_models",
+        "_answer_factors",
+        "_answer_categories",
+        "_answer_priorities",
+        "_answer_airport",
+        "_answer_top_airports",
+        "_answer_breakdown",
+        "_answer_subgroups",
+        "_answer_predict",
+        "_answer_dashboard",
+        "_answer_leakage_or_limits",
+        "answer",
+        "Handler",
+        "_send_json",
+        "do_GET",
+        "do_POST",
+        "log_message",
+        "main"
+      ],
+      "co_changed": []
+    }
+  },
+  "last_successful_action": null,
+  "next_action": "Begin reconnaissance; formalize criteria for strict verification",
+  "created_at": "2026-12-19T21:04:31.937589+00:00",
+  "last_updated": "2026-12-19T21:24:43.671163+00:00",
+  "verification_targets": [
+    "ps08/chatbot/package.json"
+  ]
+}

@@ -1,0 +1,742 @@
+{
+ "version": 3,
+ "root": "C:\\Users\\uchih\\Desktop\\Airport-Wildlife-risk",
+ "files": {
+  "ps08/app.py": {
+   "symbols": [
+    "load_csv",
+    "load_datasets",
+    "parse_damaging",
+    "load_model_bundle",
+    "apply_filters",
+    "reset_filters",
+    "render_overview_and_map",
+    "render_rate_chart",
+    "render_patterns",
+    "render_predictor",
+    "pick",
+    "render_datasets",
+    "main"
+   ],
+   "imports": [
+    "__future__",
+    "json",
+    "sys",
+    "pathlib",
+    "joblib",
+    "pandas",
+    "plotly.express",
+    "streamlit",
+    "prepare_data"
+   ],
+   "test": false,
+   "fingerprint": [
+    1797713028483003400,
+    26516
+   ],
+   "content_sha256": "0589574fde2cf6f9562086494ec7e1e566b49509f5ecab068a4b7e6098a164f4",
+   "line_count": 692,
+   "imported_by": [],
+   "callers": [
+    "ps08/chatbot/src/App.jsx",
+    "ps08/chatbot/src/components/GradientASCII.jsx",
+    "ps08/chatbot/src/components/PromptBar.jsx",
+    "ps08/src/build_eda_notebook.py",
+    "ps08/src/chat_api.py",
+    "ps08/src/check_data.py",
+    "ps08/src/download_airports.py",
+    "ps08/src/make_data_md.py",
+    "ps08/src/predict_risk.py",
+    "ps08/src/prepare_data.py",
+    "ps08/src/train_model.py"
+   ],
+   "tested_by": [],
+   "configured_by": [],
+   "co_changed": [
+    "ps08/README.md",
+    "ps08/models/model_metrics.json",
+    "ps08/models/risk_model.joblib",
+    "ps08/src/train_model.py",
+    "ps08/models/xgb_model.json",
+    "ps08/requirements.txt",
+    "ps08/src/prepare_data.py",
+    ".gitattributes",
+    "PS08_Model.md",
+    "ps08/data/clean/flagged_rows.csv"
+   ]
+  },
+  "ps08/src/__init__.py": {
+   "symbols": [],
+   "imports": [],
+   "test": false,
+   "fingerprint": [
+    1797702863078015600,
+    5
+   ],
+   "content_sha256": "0d44e32c11cf9ea6235be0330ea5997d4058b9e40440167c1bac57a4027bc42e",
+   "line_count": 2,
+   "imported_by": [],
+   "callers": [],
+   "tested_by": [],
+   "configured_by": [],
+   "co_changed": [
+    "ps08/.gitignore",
+    "ps08/01_eda.ipynb",
+    "ps08/DATA_CONTEXT.md",
+    "ps08/README.md",
+    "ps08/data/clean/.gitkeep",
+    "ps08/data/clean/flagged_rows.csv",
+    "ps08/data/clean/model_features.csv",
+    "ps08/data/clean/strikes_clean.csv",
+    "ps08/data/raw/.gitkeep",
+    "ps08/reports/cleaning_log.csv"
+   ]
+  },
+  "ps08/src/build_eda_notebook.py": {
+   "symbols": [
+    "markdown",
+    "code",
+    "main"
+   ],
+   "imports": [
+    "pathlib",
+    "nbformat"
+   ],
+   "test": false,
+   "fingerprint": [
+    1797702863084879500,
+    14152
+   ],
+   "content_sha256": "ec263fcb5af1d278a1d026f728067e59e7bb8202bd4f3ffbb8ba10f6df5c3f28",
+   "line_count": 61,
+   "imported_by": [],
+   "callers": [
+    "ps08/app.py",
+    "ps08/chatbot/src/App.jsx",
+    "ps08/chatbot/src/components/GradientASCII.jsx",
+    "ps08/src/chat_api.py",
+    "ps08/src/check_data.py",
+    "ps08/src/download_airports.py",
+    "ps08/src/make_data_md.py",
+    "ps08/src/predict_risk.py",
+    "ps08/src/prepare_data.py",
+    "ps08/src/train_model.py"
+   ],
+   "tested_by": [],
+   "configured_by": [],
+   "co_changed": [
+    "ps08/.gitignore",
+    "ps08/01_eda.ipynb",
+    "ps08/DATA_CONTEXT.md",
+    "ps08/README.md",
+    "ps08/data/clean/.gitkeep",
+    "ps08/data/clean/flagged_rows.csv",
+    "ps08/data/clean/model_features.csv",
+    "ps08/data/clean/strikes_clean.csv",
+    "ps08/data/raw/.gitkeep",
+    "ps08/reports/cleaning_log.csv"
+   ]
+  },
+  "ps08/src/chat_api.py": {
+   "symbols": [
+    "KnowledgeBase",
+    "__init__",
+    "reload",
+    "maybe_reload",
+    "summary",
+    "_extract_airport",
+    "_extract_month",
+    "_extract_choice",
+    "_depth",
+    "_fmt_table",
+    "_answer_summary",
+    "_answer_models",
+    "_answer_factors",
+    "_answer_categories",
+    "_answer_priorities",
+    "_answer_airport",
+    "_answer_top_airports",
+    "_answer_breakdown",
+    "_answer_subgroups",
+    "_answer_predict",
+    "_answer_dashboard",
+    "_answer_leakage_or_limits",
+    "answer",
+    "Handler",
+    "_send_json",
+    "do_GET",
+    "do_POST",
+    "log_message",
+    "main"
+   ],
+   "imports": [
+    "__future__",
+    "json",
+    "re",
+    "sys",
+    "http.server",
+    "pathlib",
+    "typing",
+    "urllib.parse",
+    "joblib",
+    "pandas",
+    "predict_risk"
+   ],
+   "test": false,
+   "fingerprint": [
+    1797714824767784800,
+    31137
+   ],
+   "content_sha256": "d3a610853595ce49d937e19e4aab45c414ce7a55a275e3885359a61cb2d55e68",
+   "line_count": 610,
+   "imported_by": [],
+   "callers": [
+    "ps08/app.py",
+    "ps08/chatbot/src/App.jsx",
+    "ps08/chatbot/src/components/GradientASCII.jsx",
+    "ps08/src/build_eda_notebook.py",
+    "ps08/src/check_data.py",
+    "ps08/src/download_airports.py",
+    "ps08/src/make_data_md.py",
+    "ps08/src/predict_risk.py",
+    "ps08/src/prepare_data.py",
+    "ps08/src/train_model.py"
+   ],
+   "tested_by": [],
+   "configured_by": [],
+   "co_changed": []
+  },
+  "ps08/src/check_data.py": {
+   "symbols": [
+    "find_raw_export",
+    "iter_rows",
+    "csv_rows",
+    "is_missing",
+    "infer_type",
+    "clean_category",
+    "parse_date",
+    "main"
+   ],
+   "imports": [
+    "__future__",
+    "argparse",
+    "csv",
+    "hashlib",
+    "collections",
+    "datetime",
+    "pathlib",
+    "typing",
+    "pandas",
+    "openpyxl"
+   ],
+   "test": false,
+   "fingerprint": [
+    1797710481579845500,
+    11805
+   ],
+   "content_sha256": "da678d7503295780c156db944602ce86715415a8a88919bd08c752d98217826e",
+   "line_count": 319,
+   "imported_by": [
+    "ps08/src/make_data_md.py"
+   ],
+   "callers": [
+    "ps08/app.py",
+    "ps08/chatbot/src/App.jsx",
+    "ps08/chatbot/src/components/GradientASCII.jsx",
+    "ps08/src/build_eda_notebook.py",
+    "ps08/src/chat_api.py",
+    "ps08/src/download_airports.py",
+    "ps08/src/make_data_md.py",
+    "ps08/src/predict_risk.py",
+    "ps08/src/prepare_data.py",
+    "ps08/src/train_model.py"
+   ],
+   "tested_by": [],
+   "configured_by": [],
+   "co_changed": [
+    "ps08/.gitignore",
+    "ps08/01_eda.ipynb",
+    "ps08/DATA_CONTEXT.md",
+    "ps08/README.md",
+    "ps08/data/clean/.gitkeep",
+    "ps08/data/clean/flagged_rows.csv",
+    "ps08/data/clean/model_features.csv",
+    "ps08/data/clean/strikes_clean.csv",
+    "ps08/data/raw/.gitkeep",
+    "ps08/reports/2019-2024_audit.md"
+   ]
+  },
+  "ps08/src/download_airports.py": {
+   "symbols": [
+    "main"
+   ],
+   "imports": [
+    "pathlib",
+    "urllib.request"
+   ],
+   "test": false,
+   "fingerprint": [
+    1797702863084879500,
+    786
+   ],
+   "content_sha256": "1dfd36cea1ad1bf1809ae99a6b084417469862aba1a6bc391a63da9453613da0",
+   "line_count": 24,
+   "imported_by": [],
+   "callers": [
+    "ps08/app.py",
+    "ps08/chatbot/src/App.jsx",
+    "ps08/chatbot/src/components/GradientASCII.jsx",
+    "ps08/src/build_eda_notebook.py",
+    "ps08/src/chat_api.py",
+    "ps08/src/check_data.py",
+    "ps08/src/make_data_md.py",
+    "ps08/src/predict_risk.py",
+    "ps08/src/prepare_data.py",
+    "ps08/src/train_model.py"
+   ],
+   "tested_by": [],
+   "configured_by": [],
+   "co_changed": [
+    "ps08/.gitignore",
+    "ps08/01_eda.ipynb",
+    "ps08/DATA_CONTEXT.md",
+    "ps08/README.md",
+    "ps08/data/clean/.gitkeep",
+    "ps08/data/clean/flagged_rows.csv",
+    "ps08/data/clean/model_features.csv",
+    "ps08/data/clean/strikes_clean.csv",
+    "ps08/data/raw/.gitkeep",
+    "ps08/reports/cleaning_log.csv"
+   ]
+  },
+  "ps08/src/make_data_md.py": {
+   "symbols": [
+    "main"
+   ],
+   "imports": [
+    "pathlib",
+    "argparse",
+    "pandas",
+    "check_data"
+   ],
+   "test": false,
+   "fingerprint": [
+    1797702863084879500,
+    1237
+   ],
+   "content_sha256": "14d6433cd937c351f3f667083289b762fe00226de13611c4f68da3de0195be4b",
+   "line_count": 43,
+   "imported_by": [],
+   "callers": [
+    "ps08/app.py",
+    "ps08/chatbot/src/App.jsx",
+    "ps08/chatbot/src/components/GradientASCII.jsx",
+    "ps08/src/build_eda_notebook.py",
+    "ps08/src/chat_api.py",
+    "ps08/src/check_data.py",
+    "ps08/src/download_airports.py",
+    "ps08/src/predict_risk.py",
+    "ps08/src/prepare_data.py",
+    "ps08/src/train_model.py"
+   ],
+   "tested_by": [],
+   "configured_by": [],
+   "co_changed": [
+    "ps08/.gitignore",
+    "ps08/01_eda.ipynb",
+    "ps08/DATA_CONTEXT.md",
+    "ps08/README.md",
+    "ps08/data/clean/.gitkeep",
+    "ps08/data/clean/flagged_rows.csv",
+    "ps08/data/clean/model_features.csv",
+    "ps08/data/clean/strikes_clean.csv",
+    "ps08/data/raw/.gitkeep",
+    "ps08/reports/cleaning_log.csv"
+   ]
+  },
+  "ps08/src/modeling.py": {
+   "symbols": [
+    "prepare_feature_frame",
+    "make_preprocessor",
+    "risk_category",
+    "bootstrap_ci",
+    "ci"
+   ],
+   "imports": [
+    "__future__",
+    "typing",
+    "numpy",
+    "pandas",
+    "sklearn.compose",
+    "sklearn.impute",
+    "sklearn.metrics",
+    "sklearn.pipeline",
+    "sklearn.preprocessing"
+   ],
+   "test": false,
+   "fingerprint": [
+    1797711296008230100,
+    4478
+   ],
+   "content_sha256": "aeccf8a75386bb9144eaf80443a1fa9852a169e7a567bf4b16e1ecd91f2fa4ad",
+   "line_count": 130,
+   "imported_by": [
+    "ps08/src/predict_risk.py",
+    "ps08/src/train_model.py"
+   ],
+   "callers": [
+    "ps08/chatbot/src/App.jsx",
+    "ps08/src/chat_api.py",
+    "ps08/src/predict_risk.py",
+    "ps08/src/train_model.py"
+   ],
+   "tested_by": [],
+   "configured_by": [],
+   "co_changed": [
+    "PS08_Model.md",
+    "ps08/README.md",
+    "ps08/app.py",
+    "ps08/models/best_model.joblib",
+    "ps08/models/model_metrics.json",
+    "ps08/models/risk_model.joblib",
+    "ps08/models/xgb_model.json",
+    "ps08/reports/calibration.png",
+    "ps08/reports/confusion_matrix.png",
+    "ps08/reports/feature_importance.csv"
+   ]
+  },
+  "ps08/src/predict_risk.py": {
+   "symbols": [
+    "_month_to_season",
+    "_top_local_factors",
+    "predict_risk",
+    "main"
+   ],
+   "imports": [
+    "__future__",
+    "argparse",
+    "json",
+    "pathlib",
+    "typing",
+    "joblib",
+    "pandas",
+    "modeling"
+   ],
+   "test": false,
+   "fingerprint": [
+    1797711305247771700,
+    6123
+   ],
+   "content_sha256": "d4100bb83a5814a7a731dfdf7d65f217ccf1849ef6f5a21b73ddbcc99f0f762e",
+   "line_count": 167,
+   "imported_by": [
+    "ps08/src/chat_api.py"
+   ],
+   "callers": [
+    "ps08/app.py",
+    "ps08/chatbot/src/App.jsx",
+    "ps08/chatbot/src/components/GradientASCII.jsx",
+    "ps08/src/build_eda_notebook.py",
+    "ps08/src/chat_api.py",
+    "ps08/src/check_data.py",
+    "ps08/src/download_airports.py",
+    "ps08/src/make_data_md.py",
+    "ps08/src/prepare_data.py",
+    "ps08/src/train_model.py"
+   ],
+   "tested_by": [],
+   "configured_by": [],
+   "co_changed": [
+    "PS08_Model.md",
+    "ps08/README.md",
+    "ps08/app.py",
+    "ps08/models/best_model.joblib",
+    "ps08/models/model_metrics.json",
+    "ps08/models/risk_model.joblib",
+    "ps08/models/xgb_model.json",
+    "ps08/reports/calibration.png",
+    "ps08/reports/confusion_matrix.png",
+    "ps08/reports/feature_importance.csv"
+   ]
+  },
+  "ps08/src/prepare_data.py": {
+   "symbols": [
+    "find_raw_export",
+    "load_raw",
+    "snake_case",
+    "standardise_columns",
+    "clean_text",
+    "fix_types",
+    "remove_duplicates",
+    "handle_missing",
+    "species_group",
+    "height_band",
+    "speed_band",
+    "count_band",
+    "validate_ranges",
+    "add_features",
+    "join_airports",
+    "is_leakage",
+    "write_dictionary",
+    "save_outputs",
+    "main",
+    "log"
+   ],
+   "imports": [
+    "__future__",
+    "argparse",
+    "re",
+    "pathlib",
+    "typing",
+    "pandas"
+   ],
+   "test": false,
+   "fingerprint": [
+    1797713052628430900,
+    22760
+   ],
+   "content_sha256": "064e4e4bc86a6ac1f76146ad3fdb09cb37c0bc8c0b5a4f12e95a28771e264fa1",
+   "line_count": 517,
+   "imported_by": [
+    "ps08/app.py",
+    "ps08/src/train_model.py"
+   ],
+   "callers": [
+    "ps08/app.py",
+    "ps08/chatbot/src/App.jsx",
+    "ps08/chatbot/src/components/GradientASCII.jsx",
+    "ps08/src/build_eda_notebook.py",
+    "ps08/src/chat_api.py",
+    "ps08/src/check_data.py",
+    "ps08/src/download_airports.py",
+    "ps08/src/make_data_md.py",
+    "ps08/src/modeling.py",
+    "ps08/src/predict_risk.py",
+    "ps08/src/train_model.py"
+   ],
+   "tested_by": [],
+   "configured_by": [],
+   "co_changed": [
+    "ps08/README.md",
+    "ps08/requirements.txt",
+    "ps08/app.py",
+    "ps08/data/clean/flagged_rows.csv",
+    "ps08/data/clean/model_features.csv",
+    "ps08/data/clean/strikes_clean.csv",
+    "ps08/models/model_metrics.json",
+    "ps08/models/risk_model.joblib",
+    "ps08/reports/cleaning_log.csv",
+    "ps08/reports/column_mapping.csv"
+   ]
+  },
+  "ps08/src/train_model.py": {
+   "symbols": [
+    "best_f1_threshold",
+    "metric_row",
+    "write_leakage_audit",
+    "plot_confusion_matrix",
+    "plot_pr_curves",
+    "plot_calibration",
+    "plot_feature_importance",
+    "compute_subgroups",
+    "compute_feature_rates",
+    "plain_factor_lines",
+    "export_powerbi_csvs",
+    "main",
+    "build_model_map"
+   ],
+   "imports": [
+    "__future__",
+    "argparse",
+    "json",
+    "platform",
+    "datetime",
+    "pathlib",
+    "typing",
+    "joblib",
+    "matplotlib",
+    "matplotlib.pyplot",
+    "numpy",
+    "pandas",
+    "sklearn",
+    "xgboost",
+    "sklearn.calibration",
+    "sklearn.dummy",
+    "sklearn.ensemble",
+    "sklearn.inspection",
+    "sklearn.linear_model",
+    "sklearn.metrics",
+    "sklearn.pipeline",
+    "modeling",
+    "prepare_data"
+   ],
+   "test": false,
+   "fingerprint": [
+    1797713028280833500,
+    40836
+   ],
+   "content_sha256": "1328f38e7da3f69b79bb1f9d97a8ac0d1a8d86d21998903d10f35b5118288a17",
+   "line_count": 837,
+   "imported_by": [],
+   "callers": [
+    "ps08/app.py",
+    "ps08/chatbot/src/App.jsx",
+    "ps08/chatbot/src/components/GradientASCII.jsx",
+    "ps08/src/build_eda_notebook.py",
+    "ps08/src/chat_api.py",
+    "ps08/src/check_data.py",
+    "ps08/src/download_airports.py",
+    "ps08/src/make_data_md.py",
+    "ps08/src/predict_risk.py",
+    "ps08/src/prepare_data.py"
+   ],
+   "tested_by": [],
+   "configured_by": [],
+   "co_changed": [
+    "ps08/README.md",
+    "ps08/app.py",
+    "ps08/models/model_metrics.json",
+    "ps08/models/risk_model.joblib",
+    "ps08/models/xgb_model.json",
+    "ps08/requirements.txt",
+    "ps08/src/prepare_data.py",
+    ".gitattributes",
+    "PS08_Model.md",
+    "ps08/data/clean/flagged_rows.csv"
+   ]
+  },
+  "ps08/chatbot/vite.config.js": {
+   "symbols": [],
+   "imports": [
+    "react"
+   ],
+   "test": false,
+   "fingerprint": [
+    1797714405468079100,
+    225
+   ],
+   "content_sha256": "21338a21e0dec0dd0d97a6ce2a7382e9f12e1b02dff539bb70a2035540d8caba",
+   "line_count": 12,
+   "imported_by": [],
+   "callers": [],
+   "tested_by": [],
+   "configured_by": [
+    "ps08/chatbot/package.json"
+   ],
+   "co_changed": []
+  },
+  "ps08/chatbot/src/components/GradientASCII.jsx": {
+   "symbols": [
+    "wake"
+   ],
+   "imports": [],
+   "test": false,
+   "fingerprint": [
+    1797714594820896700,
+    31042
+   ],
+   "content_sha256": "267251064907680b06ccc697ef48a1cc99ac0f8eb23765d722cd938a0bf6538b",
+   "line_count": 883,
+   "imported_by": [
+    "ps08/chatbot/src/App.jsx"
+   ],
+   "callers": [
+    "ps08/chatbot/src/App.jsx"
+   ],
+   "tested_by": [],
+   "configured_by": [
+    "ps08/chatbot/package.json"
+   ],
+   "co_changed": []
+  },
+  "ps08/chatbot/src/main.jsx": {
+   "symbols": [],
+   "imports": [
+    "App"
+   ],
+   "test": false,
+   "fingerprint": [
+    1797714406195761300,
+    233
+   ],
+   "content_sha256": "b57d0e845746c053172c8ff0d569a17f54d1435353ba5a885f1093dd29b6ca62",
+   "line_count": 10,
+   "imported_by": [],
+   "callers": [],
+   "tested_by": [],
+   "configured_by": [
+    "ps08/chatbot/package.json"
+   ],
+   "co_changed": []
+  },
+  "ps08/chatbot/src/App.jsx": {
+   "symbols": [
+    "renderInline",
+    "MessageBody"
+   ],
+   "imports": [
+    "GradientASCII",
+    "PromptBar"
+   ],
+   "test": false,
+   "fingerprint": [
+    1797715109040290800,
+    9918
+   ],
+   "content_sha256": "b71c821a1f53585ef8d1b2b2fde58203e4cacab88dd0e9dae5ae94c7fffcf2d3",
+   "line_count": 287,
+   "imported_by": [
+    "ps08/chatbot/src/main.jsx"
+   ],
+   "callers": [
+    "ps08/chatbot/src/main.jsx"
+   ],
+   "tested_by": [],
+   "configured_by": [
+    "ps08/chatbot/package.json"
+   ],
+   "co_changed": []
+  },
+  "ps08/chatbot/src/components/PromptBar.jsx": {
+   "symbols": [
+    "SendGlyph"
+   ],
+   "imports": [],
+   "test": false,
+   "fingerprint": [
+    1797714773480355400,
+    14919
+   ],
+   "content_sha256": "6dc9040e979a52f378aaa294f0a7a88afa9c86cb7a8a18bddc6f685231ae71f3",
+   "line_count": 388,
+   "imported_by": [
+    "ps08/chatbot/src/App.jsx"
+   ],
+   "callers": [
+    "ps08/chatbot/src/App.jsx"
+   ],
+   "tested_by": [],
+   "configured_by": [
+    "ps08/chatbot/package.json"
+   ],
+   "co_changed": []
+  },
+  "src/main.jsx": {
+   "symbols": [],
+   "imports": [],
+   "test": false,
+   "fingerprint": [
+    1797715054462103000,
+    0
+   ],
+   "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "line_count": 0,
+   "imported_by": [],
+   "callers": [],
+   "tested_by": [],
+   "configured_by": [],
+   "co_changed": []
+  }
+ },
+ "limitations": []
+}
